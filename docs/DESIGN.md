@@ -16,6 +16,14 @@ SHA-256 and refuses to write anything that doesn't match the published counts, s
 fails loudly instead of quietly dropping an outcome. Tests build a PDF with the same two-column table
 layout and check that the extracted text matches exactly.
 
+## Why the bundled catalog uses summaries
+
+The exact wording has to come from the PDF, and the PDF wasn't available when v0.1.0 was built. Typing
+NIST's wording from memory or a web page and calling it official would break the rule above. So the
+bundled catalog keeps NIST's IDs and structure, which are checked against the published counts, and uses
+a short summary of each outcome, marked `text_type: summary` and noted in every report. Running the
+extractor on the PDF swaps in the exact text without changing anything else.
+
 ## Why "implemented without evidence" is scored as partial
 
 In an assessment, a control with no evidence is a finding, not a pass. Scoring it at 0.5 with a warning

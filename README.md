@@ -11,9 +11,10 @@ Assess an AI system against the **NIST AI RMF 1.0 Core** (NIST AI 100-1) and get
 Where it fits: AI governance and risk work, the kind covered by AI risk assessment, AI impact assessment and
 AI third-party risk. It complements my RMF toolchain repos, which cover NIST SP 800-37 for information systems.
 
-> **Status: v0.1.0, catalog pending.** The AI RMF catalog is built by a script from the NIST AI 100-1 PDF
-> (see [Build the catalog](#build-the-catalog)). Until it is generated, the tool runs on a synthetic
-> catalog in `tests/fixtures/` with the same IDs and counts as the AI RMF Core and placeholder text.
+> **About the outcome text.** The bundled catalog follows the AI RMF 1.0 Core's IDs and structure
+> (19 categories, 72 subcategories), but each outcome's text is a short summary, not NIST's wording.
+> Reports say so. For the official text, see NIST AI 100-1 Tables 1–4, or rebuild the catalog from the
+> PDF with the extractor (see [Official text](#official-text)).
 
 ## Install
 
@@ -29,10 +30,6 @@ pip install -e ".[dev]"
 # Full assessment: impact-assessment.md, results.json, poam.json
 ai-impact-assessor assess examples/benefits-assistant.yaml -o assessment/
 
-# Until the real catalog is built, point at the synthetic one
-ai-impact-assessor assess examples/benefits-assistant.yaml -o assessment/ \
-  --catalog tests/fixtures/synthetic_catalog.json
-
 # Impact tier only, with the points behind it
 ai-impact-assessor tier examples/benefits-assistant.yaml
 
@@ -43,7 +40,7 @@ ai-impact-assessor catalog
 ai-impact-assessor assess profile.yaml --fail-under 80 --fail-on-high
 ```
 
-Example output (synthetic system, synthetic catalog):
+Example output (synthetic system):
 
 ```
 Benefits Eligibility Assistant (BEA-DEMO)
@@ -93,7 +90,9 @@ Gap risk = gap × tier:
 | Moderate tier | moderate | low |
 | Low tier | low | low |
 
-## Build the catalog
+## Official text
+
+To replace the summaries with NIST's exact wording:
 
 ```bash
 pip install -e ".[extract]"
@@ -101,8 +100,8 @@ pip install -e ".[extract]"
 python scripts/extract_ai_rmf.py NIST.AI.100-1.pdf
 ```
 
-The script reads the two-column layout of Tables 1–4, records the PDF's SHA-256, and refuses to write a
-catalog unless it matches the published structure: 6 / 5 / 4 / 4 categories and 19 / 18 / 22 / 13
+The script reads the two-column layout of Tables 1–4, records the PDF's SHA-256, and overwrites the bundled
+catalog. It refuses to write one unless it matches the published structure: 6 / 5 / 4 / 4 categories and 19 / 18 / 22 / 13
 subcategories (19 categories and 72 subcategories in total). NIST AI 100-1 is a U.S. Government work,
 so the extracted catalog is committed.
 

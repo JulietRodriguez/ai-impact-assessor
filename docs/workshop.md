@@ -32,8 +32,8 @@ By the end, attendees can:
   self-assessments.
 - Lab 2: setting `decision_role: determinative` with `affects_rights_or_safety: true` triggers the
   always-High override. Ask the room whether the rubric is right; disagreement is the point.
-- Have the synthetic catalog command ready in case the bundled catalog isn't built yet:
-  `--catalog tests/fixtures/synthetic_catalog.json`.
+- The bundled catalog uses short summaries of each outcome. Have NIST AI 100-1 Tables 1–4 open
+  for the official wording when attendees ask what an outcome actually says.
 
 ## 60-minute talk version
 
