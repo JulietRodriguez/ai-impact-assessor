@@ -1,0 +1,432 @@
+{
+  "source": {
+    "title": "Synthetic AI RMF-shaped catalog for tests",
+    "identifier": "SYNTHETIC-TEST",
+    "version": "0.0",
+    "note": "Same IDs and counts as the AI RMF 1.0 Core; every text is a placeholder."
+  },
+  "functions": [
+    {
+      "id": "GOVERN",
+      "categories": [
+        {
+          "id": "GOVERN 1",
+          "text": "Synthetic category text for GOVERN 1 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "GOVERN 1.1",
+              "text": "Synthetic outcome text for GOVERN 1.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 1.2",
+              "text": "Synthetic outcome text for GOVERN 1.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 1.3",
+              "text": "Synthetic outcome text for GOVERN 1.3 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 1.4",
+              "text": "Synthetic outcome text for GOVERN 1.4 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 1.5",
+              "text": "Synthetic outcome text for GOVERN 1.5 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 1.6",
+              "text": "Synthetic outcome text for GOVERN 1.6 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 1.7",
+              "text": "Synthetic outcome text for GOVERN 1.7 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "GOVERN 2",
+          "text": "Synthetic category text for GOVERN 2 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "GOVERN 2.1",
+              "text": "Synthetic outcome text for GOVERN 2.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 2.2",
+              "text": "Synthetic outcome text for GOVERN 2.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 2.3",
+              "text": "Synthetic outcome text for GOVERN 2.3 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "GOVERN 3",
+          "text": "Synthetic category text for GOVERN 3 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "GOVERN 3.1",
+              "text": "Synthetic outcome text for GOVERN 3.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 3.2",
+              "text": "Synthetic outcome text for GOVERN 3.2 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "GOVERN 4",
+          "text": "Synthetic category text for GOVERN 4 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "GOVERN 4.1",
+              "text": "Synthetic outcome text for GOVERN 4.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 4.2",
+              "text": "Synthetic outcome text for GOVERN 4.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 4.3",
+              "text": "Synthetic outcome text for GOVERN 4.3 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "GOVERN 5",
+          "text": "Synthetic category text for GOVERN 5 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "GOVERN 5.1",
+              "text": "Synthetic outcome text for GOVERN 5.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 5.2",
+              "text": "Synthetic outcome text for GOVERN 5.2 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "GOVERN 6",
+          "text": "Synthetic category text for GOVERN 6 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "GOVERN 6.1",
+              "text": "Synthetic outcome text for GOVERN 6.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "GOVERN 6.2",
+              "text": "Synthetic outcome text for GOVERN 6.2 (test fixture, not NIST text)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAP",
+      "categories": [
+        {
+          "id": "MAP 1",
+          "text": "Synthetic category text for MAP 1 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MAP 1.1",
+              "text": "Synthetic outcome text for MAP 1.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 1.2",
+              "text": "Synthetic outcome text for MAP 1.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 1.3",
+              "text": "Synthetic outcome text for MAP 1.3 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 1.4",
+              "text": "Synthetic outcome text for MAP 1.4 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 1.5",
+              "text": "Synthetic outcome text for MAP 1.5 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 1.6",
+              "text": "Synthetic outcome text for MAP 1.6 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MAP 2",
+          "text": "Synthetic category text for MAP 2 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MAP 2.1",
+              "text": "Synthetic outcome text for MAP 2.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 2.2",
+              "text": "Synthetic outcome text for MAP 2.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 2.3",
+              "text": "Synthetic outcome text for MAP 2.3 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MAP 3",
+          "text": "Synthetic category text for MAP 3 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MAP 3.1",
+              "text": "Synthetic outcome text for MAP 3.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 3.2",
+              "text": "Synthetic outcome text for MAP 3.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 3.3",
+              "text": "Synthetic outcome text for MAP 3.3 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 3.4",
+              "text": "Synthetic outcome text for MAP 3.4 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 3.5",
+              "text": "Synthetic outcome text for MAP 3.5 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MAP 4",
+          "text": "Synthetic category text for MAP 4 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MAP 4.1",
+              "text": "Synthetic outcome text for MAP 4.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 4.2",
+              "text": "Synthetic outcome text for MAP 4.2 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MAP 5",
+          "text": "Synthetic category text for MAP 5 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MAP 5.1",
+              "text": "Synthetic outcome text for MAP 5.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MAP 5.2",
+              "text": "Synthetic outcome text for MAP 5.2 (test fixture, not NIST text)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MEASURE",
+      "categories": [
+        {
+          "id": "MEASURE 1",
+          "text": "Synthetic category text for MEASURE 1 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MEASURE 1.1",
+              "text": "Synthetic outcome text for MEASURE 1.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 1.2",
+              "text": "Synthetic outcome text for MEASURE 1.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 1.3",
+              "text": "Synthetic outcome text for MEASURE 1.3 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MEASURE 2",
+          "text": "Synthetic category text for MEASURE 2 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MEASURE 2.1",
+              "text": "Synthetic outcome text for MEASURE 2.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.2",
+              "text": "Synthetic outcome text for MEASURE 2.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.3",
+              "text": "Synthetic outcome text for MEASURE 2.3 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.4",
+              "text": "Synthetic outcome text for MEASURE 2.4 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.5",
+              "text": "Synthetic outcome text for MEASURE 2.5 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.6",
+              "text": "Synthetic outcome text for MEASURE 2.6 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.7",
+              "text": "Synthetic outcome text for MEASURE 2.7 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.8",
+              "text": "Synthetic outcome text for MEASURE 2.8 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.9",
+              "text": "Synthetic outcome text for MEASURE 2.9 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.10",
+              "text": "Synthetic outcome text for MEASURE 2.10 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.11",
+              "text": "Synthetic outcome text for MEASURE 2.11 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.12",
+              "text": "Synthetic outcome text for MEASURE 2.12 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 2.13",
+              "text": "Synthetic outcome text for MEASURE 2.13 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MEASURE 3",
+          "text": "Synthetic category text for MEASURE 3 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MEASURE 3.1",
+              "text": "Synthetic outcome text for MEASURE 3.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 3.2",
+              "text": "Synthetic outcome text for MEASURE 3.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 3.3",
+              "text": "Synthetic outcome text for MEASURE 3.3 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MEASURE 4",
+          "text": "Synthetic category text for MEASURE 4 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MEASURE 4.1",
+              "text": "Synthetic outcome text for MEASURE 4.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 4.2",
+              "text": "Synthetic outcome text for MEASURE 4.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MEASURE 4.3",
+              "text": "Synthetic outcome text for MEASURE 4.3 (test fixture, not NIST text)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MANAGE",
+      "categories": [
+        {
+          "id": "MANAGE 1",
+          "text": "Synthetic category text for MANAGE 1 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MANAGE 1.1",
+              "text": "Synthetic outcome text for MANAGE 1.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 1.2",
+              "text": "Synthetic outcome text for MANAGE 1.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 1.3",
+              "text": "Synthetic outcome text for MANAGE 1.3 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 1.4",
+              "text": "Synthetic outcome text for MANAGE 1.4 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MANAGE 2",
+          "text": "Synthetic category text for MANAGE 2 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MANAGE 2.1",
+              "text": "Synthetic outcome text for MANAGE 2.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 2.2",
+              "text": "Synthetic outcome text for MANAGE 2.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 2.3",
+              "text": "Synthetic outcome text for MANAGE 2.3 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 2.4",
+              "text": "Synthetic outcome text for MANAGE 2.4 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MANAGE 3",
+          "text": "Synthetic category text for MANAGE 3 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MANAGE 3.1",
+              "text": "Synthetic outcome text for MANAGE 3.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 3.2",
+              "text": "Synthetic outcome text for MANAGE 3.2 (test fixture, not NIST text)."
+            }
+          ]
+        },
+        {
+          "id": "MANAGE 4",
+          "text": "Synthetic category text for MANAGE 4 (test fixture, not NIST text).",
+          "subcategories": [
+            {
+              "id": "MANAGE 4.1",
+              "text": "Synthetic outcome text for MANAGE 4.1 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 4.2",
+              "text": "Synthetic outcome text for MANAGE 4.2 (test fixture, not NIST text)."
+            },
+            {
+              "id": "MANAGE 4.3",
+              "text": "Synthetic outcome text for MANAGE 4.3 (test fixture, not NIST text)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
