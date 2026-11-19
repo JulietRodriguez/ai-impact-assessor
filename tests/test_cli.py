@@ -86,6 +86,18 @@ def test_tier_override_shown(tmp_path, base_profile):
     assert "always High" in _run("tier", str(prof)).output
 
 
+def test_assess_with_bundled_catalog(tmp_path):
+    r = _run("assess", str(EXAMPLE_PROFILE), "-o", str(tmp_path))
+    assert r.exit_code == 0, r.output
+    assert "Overall:      50.0%" in r.output
+
+
+def test_bundled_catalog_command():
+    r = _run("catalog")
+    assert r.exit_code == 0
+    assert "NIST AI 100-1" in r.output and "outcome text: summary" in r.output
+
+
 def test_catalog_command():
     r = _run("catalog", *CAT)
     assert r.exit_code == 0

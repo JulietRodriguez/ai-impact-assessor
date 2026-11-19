@@ -97,11 +97,13 @@ def test_bundled_catalog_missing_gives_instructions(monkeypatch, tmp_path):
         load_catalog()
 
 
-def test_bundled_catalog_when_present():
-    """Runs once the real catalog has been extracted from NIST AI 100-1."""
-    try:
-        cat = load_catalog()
-    except CatalogError:
-        pytest.skip("bundled AI RMF catalog not generated yet")
+def test_bundled_catalog():
+    cat = load_catalog()
     assert cat.source["identifier"] == "NIST AI 100-1"
+    assert cat.source["text_type"] in ("summary", "verbatim")
     assert len(cat.subcategories) == 72
+    assert cat.category_count == 19
+
+
+def test_bundled_catalog_has_same_ids_as_fixture(catalog):
+    assert list(load_catalog().subcategories) == list(catalog.subcategories)

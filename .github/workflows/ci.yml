@@ -50,6 +50,5 @@ jobs:
         run: pytest --cov --cov-report=term-missing --cov-fail-under=90
       - name: Validate CLI POA&M output against the official schema
         run: |
-          ai-impact-assessor assess examples/benefits-assistant.yaml -o /tmp/out \
-            --catalog tests/fixtures/synthetic_catalog.json
+          ai-impact-assessor assess examples/benefits-assistant.yaml -o /tmp/out
           python tools/validate_oscal.py --schema schemas/oscal_poam_schema.json /tmp/out/poam.json

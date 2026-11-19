@@ -15,6 +15,11 @@ DISCLAIMER = (
     "published rubric. Results are only as accurate as the statuses and evidence in the profile."
 )
 
+SUMMARY_NOTE = (
+    "Outcome text in this report is a short summary of each AI RMF subcategory, not NIST's wording. "
+    "See NIST AI 100-1, Tables 1-4, for the official text."
+)
+
 _LABELS = {
     "decision_role": "Role in decisions about people",
     "affects_rights_or_safety": "Affects rights or safety",
@@ -101,6 +106,8 @@ def to_markdown(a: Assessment, today: date | None = None) -> str:
         lines += ["## Warnings", ""] + [f"- {w}" for w in a.warnings] + [""]
 
     lines += ["## About this assessment", "", DISCLAIMER, ""]
+    if src.get("text_type") == "summary":
+        lines += [SUMMARY_NOTE, ""]
     return "\n".join(lines)
 
 

@@ -117,6 +117,8 @@ def catalog_cmd(catalog_path, allow_partial_catalog):
     catalog = _load(catalog_path, allow_partial_catalog)
     src = catalog.source
     click.echo(f"{src.get('title', 'AI RMF catalog')} ({src.get('identifier', '?')} {src.get('version', '')})")
+    if src.get("text_type"):
+        click.echo(f"  outcome text: {src['text_type']}")
     if src.get("sha256"):
         click.echo(f"  source PDF sha256: {src['sha256']}")
     for fid, cats in catalog.functions.items():

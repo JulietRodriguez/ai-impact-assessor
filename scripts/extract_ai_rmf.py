@@ -162,6 +162,7 @@ def extract(pdf_path: Path) -> dict:
         "version": "1.0",
         "tables": "Tables 1-4",
         "url": "https://doi.org/10.6028/NIST.AI.100-1",
+        "text_type": "verbatim",
         "sha256": hashlib.sha256(pdf_path.read_bytes()).hexdigest(),
     }
     return {"source": data["source"], "functions": data["functions"]}

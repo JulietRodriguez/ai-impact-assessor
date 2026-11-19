@@ -8,9 +8,10 @@ from pathlib import Path
 import pytest
 
 from ai_impact_assessor.assess import assess
+from ai_impact_assessor.catalog import load_catalog
 from ai_impact_assessor.oscal import NoGapsError, to_poam, to_poam_json
 from ai_impact_assessor.profile import load_profile, parse_profile
-from ai_impact_assessor.report import DISCLAIMER, to_dict, to_json, to_markdown
+from ai_impact_assessor.report import DISCLAIMER, SUMMARY_NOTE, to_dict, to_json, to_markdown
 
 from .conftest import EXAMPLE_PROFILE, ROOT
 
@@ -39,6 +40,15 @@ def test_markdown_sections(example):
     assert "**Total: 9 → High**" in md
     assert DISCLAIMER in md
     assert "| MEASURE 2.12 | **None given** |" in md
+
+
+def test_summary_note_only_for_summary_catalog(example):
+    assert SUMMARY_NOTE not in to_markdown(example)
+    bundled = load_catalog()
+    a = assess(load_profile(EXAMPLE_PROFILE, known_ids=set(bundled.subcategories)), bundled)
+    md = to_markdown(a)
+    assert SUMMARY_NOTE in md
+    assert "NIST AI 100-1 1.0" in md
 
 
 def test_markdown_escapes_pipes(all_implemented, catalog):
