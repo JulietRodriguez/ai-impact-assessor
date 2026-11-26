@@ -1,0 +1,830 @@
+[
+  {
+    "weakness_name": "AI RMF GOVERN 1.7: missing",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 1.7 is missing for Applicant Ranking Model (SYNTHETIC): Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization's trustworthiness. No decommissioning procedure for AI models.",
+    "security_control": "SA-3",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-04-30",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 1.7 in place and record the evidence.",
+    "milestones": [
+      "2027-04-30: GOVERN 1.7 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: SA-3, SR-12 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 4.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 4.3 is missing for Applicant Ranking Model (SYNTHETIC): Organizational practices are in place to enable AI testing, identification of incidents, and information sharing. No AI incident reporting channel.",
+    "security_control": "CA-2",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Security Operations Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 4.3 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: GOVERN 4.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CA-2, IR-6, PM-15 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 5.1: missing",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 5.1 is missing for Applicant Ranking Model (SYNTHETIC): Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks. No channel for applicants to give feedback on automated screening.",
+    "security_control": "PM-26",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Talent Acquisition Director",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 5.1 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: GOVERN 5.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: PM-26 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 5.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 5.2 is missing for Applicant Ranking Model (SYNTHETIC): Mechanisms are established to enable the team that developed or deployed AI systems to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation. Depends on GOVERN 5.1.",
+    "security_control": "PM-26",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-05-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Talent Acquisition Director",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 5.2 in place and record the evidence.",
+    "milestones": [
+      "2027-05-31: GOVERN 5.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: PM-26 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 6.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 6.2 is missing for Applicant Ranking Model (SYNTHETIC): Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk. No fallback if the embedding model becomes unavailable.",
+    "security_control": "CP-2",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 6.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: GOVERN 6.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CP-2, SA-9 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 2.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MAP 2.3 is missing for Applicant Ranking Model (SYNTHETIC): Scientific integrity and TEVV considerations are identified and documented, including those related to experimental design, data collection and selection (e.g., availability, representativeness, suitability), system trustworthiness, and construct validation. No test and evaluation plan.",
+    "security_control": "SA-11",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 2.3 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MAP 2.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: SA-11, CA-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 3.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MAP 3.2 is missing for Applicant Ranking Model (SYNTHETIC): Potential costs, including non-monetary costs, which result from expected or realized AI errors or system functionality and trustworthiness – as connected to organizational risk tolerance – are examined and documented. Cost of wrongly rejecting qualified applicants not examined.",
+    "security_control": "RA-3",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 3.2 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MAP 3.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: RA-3 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 3.5: missing",
+    "weakness_description": "AI RMF 1.0 outcome MAP 3.5 is missing for Applicant Ranking Model (SYNTHETIC): Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function. Applicants below the cutoff are rejected without human review.",
+    "security_control": "PL-2",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2026-12-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Talent Acquisition Director",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 3.5 in place and record the evidence.",
+    "milestones": [
+      "2026-12-31: MAP 3.5 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: PL-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 5.1: missing",
+    "weakness_description": "AI RMF 1.0 outcome MAP 5.1 is missing for Applicant Ranking Model (SYNTHETIC): Likelihood and magnitude of each identified impact (both potentially beneficial and harmful) based on expected use, past uses of AI systems in similar contexts, public incident reports, feedback from those external to the team that developed or deployed the AI system, or other data are identified and documented. Impacts on applicants not characterized.",
+    "security_control": "RA-3",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 5.1 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MAP 5.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: RA-3, RA-8 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 5.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MAP 5.2 is missing for Applicant Ranking Model (SYNTHETIC): Practices and personnel for supporting regular engagement with relevant AI actors and integrating feedback about positive, negative, and unanticipated impacts are in place and documented. No engagement with applicant representatives.",
+    "security_control": "PM-26",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-04-30",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Talent Acquisition Director",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 5.2 in place and record the evidence.",
+    "milestones": [
+      "2027-04-30: MAP 5.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: PM-26 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 1.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 1.2 is missing for Applicant Ranking Model (SYNTHETIC): Appropriateness of AI metrics and effectiveness of existing controls are regularly assessed and updated, including reports of errors and potential impacts on affected communities. Metrics not reviewed since launch.",
+    "security_control": "PM-6",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 1.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 1.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: PM-6, CA-7 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 1.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 1.3 is missing for Applicant Ranking Model (SYNTHETIC): Internal experts who did not serve as front-line developers for the system and/or independent assessors are involved in regular assessments and updates. Domain experts, users, AI actors external to the team that developed or deployed the AI system, and affected communities are consulted in support of assessments as necessary per organizational risk tolerance. No independent review of the model.",
+    "security_control": "CA-2(1)",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 1.3 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 1.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CA-2(1), CA-7(1) (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.4: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.4 is missing for Applicant Ranking Model (SYNTHETIC): The functionality and behavior of the AI system and its components – as identified in the MAP function – are monitored when in production. Production performance not monitored.",
+    "security_control": "CA-7",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.4 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MEASURE 2.4 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CA-7, SI-4 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.9: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.9 is missing for Applicant Ranking Model (SYNTHETIC): The AI model is explained, validated, and documented, and AI system output is interpreted within its context – as identified in the MAP function – to inform responsible use and governance. Rankings are not explained to recruiters or applicants.",
+    "security_control": "SA-5",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.9 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 2.9 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: SA-5 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.11: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.11 is missing for Applicant Ranking Model (SYNTHETIC): Fairness and bias – as identified in the MAP function – are evaluated and results are documented. Selection rates have not been compared across applicant groups.",
+    "security_control": "AI RMF MEASURE 2.11",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2026-12-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.11 in place and record the evidence.",
+    "milestones": [
+      "2026-12-31: MEASURE 2.11 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). No SP 800-53 control is a close fit for this outcome."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.13: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.13 is missing for Applicant Ranking Model (SYNTHETIC): Effectiveness of the employed TEVV metrics and processes in the MEASURE function are evaluated and documented. Depends on MEASURE 1.1 and 2.11.",
+    "security_control": "CA-2",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.13 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 2.13 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CA-2, PM-6 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 3.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 3.2 is missing for Applicant Ranking Model (SYNTHETIC): Risk tracking approaches are considered for settings where AI risks are difficult to assess using currently available measurement techniques or where metrics are not yet available. No approach for risks without metrics.",
+    "security_control": "RA-3",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 3.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 3.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: RA-3 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 3.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 3.3 is missing for Applicant Ranking Model (SYNTHETIC): Feedback processes for end users and impacted communities to report problems and appeal system outcomes are established and integrated into AI system evaluation metrics. Applicants can't report problems or appeal an automated rejection.",
+    "security_control": "PM-26",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2026-12-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Talent Acquisition Director",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 3.3 in place and record the evidence.",
+    "milestones": [
+      "2026-12-31: MEASURE 3.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: PM-26 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 4.1: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 4.1 is missing for Applicant Ranking Model (SYNTHETIC): Measurement approaches for identifying AI risks are connected to deployment context(s) and informed through consultation with domain experts and other end users. Approaches are documented. Measurement not tied to how recruiters use rankings.",
+    "security_control": "CA-2",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 4.1 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 4.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CA-2, PM-6 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 4.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 4.2 is missing for Applicant Ranking Model (SYNTHETIC): Measurement results regarding AI system trustworthiness in deployment context(s) and across the AI lifecycle are informed by input from domain experts and relevant AI actors to validate whether the system is performing consistently as intended. Results are documented. Results not validated with recruiters or applicants.",
+    "security_control": "CA-2",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 4.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 4.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CA-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 4.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 4.3 is missing for Applicant Ranking Model (SYNTHETIC): Measurable performance improvements or declines based on consultations with relevant AI actors, including affected communities, and field data about context-relevant risks and trustworthiness characteristics are identified and documented. Performance changes not tracked.",
+    "security_control": "PM-6",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 4.3 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 4.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: PM-6, CA-7 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 1.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 1.3 is missing for Applicant Ranking Model (SYNTHETIC): Responses to the AI risks deemed high priority, as identified by the MAP function, are developed, planned, and documented. Risk response options can include mitigating, transferring, avoiding, or accepting. No documented response for high risks.",
+    "security_control": "RA-7",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 1.3 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MANAGE 1.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: RA-7, CA-5 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 1.4: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 1.4 is missing for Applicant Ranking Model (SYNTHETIC): Negative residual risks (defined as the sum of all unmitigated risks) to both downstream acquirers of AI systems and end users are documented. Residual risk not documented.",
+    "security_control": "RA-7",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 1.4 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MANAGE 1.4 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: RA-7, CA-6 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 2.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 2.3 is missing for Applicant Ranking Model (SYNTHETIC): Procedures are followed to respond to and recover from a previously unknown risk when it is identified. No procedure for newly found risks.",
+    "security_control": "IR-4",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 2.3 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MANAGE 2.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: IR-4, IR-8 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 3.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 3.2 is missing for Applicant Ranking Model (SYNTHETIC): Pre-trained models which are used for development are monitored as part of AI system regular monitoring and maintenance. Pre-trained embedding model not monitored.",
+    "security_control": "SR-4",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 3.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MANAGE 3.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: SR-4, CA-7 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 4.1: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 4.1 is missing for Applicant Ranking Model (SYNTHETIC): Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management. No post-deployment monitoring plan.",
+    "security_control": "CA-7",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 4.1 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MANAGE 4.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CA-7, IR-8, CM-3 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 4.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 4.2 is missing for Applicant Ranking Model (SYNTHETIC): Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors. No measured improvement process.",
+    "security_control": "CM-3",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-04-30",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 4.2 in place and record the evidence.",
+    "milestones": [
+      "2027-04-30: MANAGE 4.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: CM-3 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 4.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 4.3 is missing for Applicant Ranking Model (SYNTHETIC): Incidents and errors are communicated to relevant AI actors, including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented. No incident tracking for the model.",
+    "security_control": "IR-4",
+    "severity": "High",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Security Operations Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 4.3 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MANAGE 4.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, high risk gap). Mapped SP 800-53 controls: IR-4, IR-5, IR-6 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 1.3: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 1.3 is partial for Applicant Ranking Model (SYNTHETIC): Processes, procedures, and practices are in place to determine the needed level of risk management activities based on the organization's risk tolerance. Risk tiers defined for software in general, not yet for AI uses.",
+    "security_control": "PM-9",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 1.3 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: GOVERN 1.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: PM-9, RA-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 1.5: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 1.5 is partial for Applicant Ranking Model (SYNTHETIC): Ongoing monitoring and periodic review of the risk management process and its outcomes are planned and organizational roles and responsibilities clearly defined, including determining the frequency of periodic review. Annual review scheduled; frequency not tied to risk tier. Evidence: AI governance board charter (SYNTHETIC)",
+    "security_control": "PM-31",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 1.5 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: GOVERN 1.5 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: PM-31, CA-7 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 2.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 2.2 is partial for Applicant Ranking Model (SYNTHETIC): The organization's personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements. Recruiters trained on the tool; no AI risk training for the data science team yet. Evidence: Recruiter training completion report (SYNTHETIC)",
+    "security_control": "AT-2",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "HR Learning Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 2.2 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: GOVERN 2.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: AT-2, AT-3 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 3.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 3.1 is partial for Applicant Ranking Model (SYNTHETIC): Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds). Hiring managers and data scientists consulted; no applicant or accessibility perspective.",
+    "security_control": "AI RMF GOVERN 3.1",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 3.1 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: GOVERN 3.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). No SP 800-53 control is a close fit for this outcome."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 4.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 4.2 is partial for Applicant Ranking Model (SYNTHETIC): Organizational teams document the risks and potential impacts of the AI technology they design, develop, deploy, evaluate, and use, and they communicate about the impacts more broadly. Risks documented at design; not updated since deployment. Evidence: ARM-DEMO design risk register (SYNTHETIC)",
+    "security_control": "RA-3",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 4.2 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: GOVERN 4.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: RA-3, RA-8 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 1.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MAP 1.2 is partial for Applicant Ranking Model (SYNTHETIC): Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented. Opportunities for interdisciplinary collaboration are prioritized. No legal or HR policy reviewer on the model team.",
+    "security_control": "AI RMF MAP 1.2",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 1.2 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MAP 1.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). No SP 800-53 control is a close fit for this outcome."
+  },
+  {
+    "weakness_name": "AI RMF MAP 1.5: partial",
+    "weakness_description": "AI RMF 1.0 outcome MAP 1.5 is partial for Applicant Ranking Model (SYNTHETIC): Organizational risk tolerances are determined and documented. Risk tolerance stated for false negatives only. Evidence: ARM-DEMO business case, section 6 (SYNTHETIC)",
+    "security_control": "PM-9",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 1.5 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MAP 1.5 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: PM-9, PM-28 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 2.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MAP 2.2 is partial for Applicant Ranking Model (SYNTHETIC): Information about the AI system's knowledge limits and how system output may be utilized and overseen by humans is documented. Documentation provides sufficient information to assist relevant AI actors when making decisions and taking subsequent actions. Known limits documented; how recruiters should use rankings is not. Evidence: Model card v3, section 4 (SYNTHETIC)",
+    "security_control": "SA-5",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 2.2 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MAP 2.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: SA-5, PL-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 4.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome MAP 4.1 is partial for Applicant Ranking Model (SYNTHETIC): Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party's intellectual property or other rights. Embedding model license reviewed; training data provenance unknown. Evidence: Third-party review TPR-114 (SYNTHETIC)",
+    "security_control": "SR-3",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Procurement Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 4.1 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MAP 4.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: SR-3, SR-6, SA-4 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 1.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 1.1 is partial for Applicant Ranking Model (SYNTHETIC): Approaches and metrics for measurement of AI risks enumerated during the MAP function are selected for implementation starting with the most significant AI risks. The risks or trustworthiness characteristics that will not – or cannot – be measured are properly documented. Accuracy metrics chosen; no metrics for other trustworthiness characteristics. Evidence: Model card v3, section 5 (SYNTHETIC)",
+    "security_control": "CA-2",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Data Science Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 1.1 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MEASURE 1.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: CA-2, PM-6 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.5: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.5 is partial for Applicant Ranking Model (SYNTHETIC): The AI system to be deployed is demonstrated to be valid and reliable. Limitations of the generalizability beyond the conditions under which the technology was developed are documented. Marked met, but no evidence is cited.",
+    "security_control": "SA-11",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-24",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Example Hiring Office (SYNTHETIC)",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.5 in place and record the evidence.",
+    "milestones": [
+      "2027-02-24: MEASURE 2.5 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: SA-11 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.6: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.6 is partial for Applicant Ranking Model (SYNTHETIC): The AI system is evaluated regularly for safety risks – as identified in the MAP function. The AI system to be deployed is demonstrated to be safe, its residual negative risk does not exceed the risk tolerance, and it can fail safely, particularly if made to operate beyond its knowledge limits. Safety metrics reflect system reliability and robustness, real-time monitoring, and response times for AI system failures. Failure modes listed; no fail-safe if scores are missing. Evidence: Model card v3, section 7 (SYNTHETIC)",
+    "security_control": "SA-8",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.6 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MEASURE 2.6 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: SA-8, SI-17 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.8: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.8 is partial for Applicant Ranking Model (SYNTHETIC): Risks associated with transparency and accountability – as identified in the MAP function – are examined and documented. Decisions logged; applicants are not told an AI model is used. Evidence: Audit log configuration ALC-ARM (SYNTHETIC)",
+    "security_control": "AU-2",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Talent Acquisition Director",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.8 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MEASURE 2.8 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: AU-2, AU-6, PT-5 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 3.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 3.1 is partial for Applicant Ranking Model (SYNTHETIC): Approaches, personnel, and documentation are in place to regularly identify and track existing, unanticipated, and emergent AI risks based on factors such as intended and actual performance in deployed contexts. New risks raised at the governance board; no tracking method.",
+    "security_control": "RA-3",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 3.1 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MEASURE 3.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: RA-3, CA-7, PM-16 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 1.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 1.2 is partial for Applicant Ranking Model (SYNTHETIC): Treatment of documented AI risks is prioritized based on impact, likelihood, and available resources or methods. Risks listed but not prioritized. Evidence: ARM-DEMO design risk register (SYNTHETIC)",
+    "security_control": "CA-5",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "AI Governance Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 1.2 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MANAGE 1.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: CA-5, PM-4 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 2.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 2.2 is partial for Applicant Ranking Model (SYNTHETIC): Mechanisms are in place and applied to sustain the value of deployed AI systems. Quarterly retraining planned; not yet run.",
+    "security_control": "CA-7",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 2.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MANAGE 2.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: CA-7 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 2.4: partial",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 2.4 is partial for Applicant Ranking Model (SYNTHETIC): Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use. The model can be switched off; no criteria for when. Evidence: Runbook RB-ARM-2 (SYNTHETIC)",
+    "security_control": "IR-4",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "ML Platform Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 2.4 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MANAGE 2.4 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: IR-4, CP-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 3.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 3.1 is partial for Applicant Ranking Model (SYNTHETIC): AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented. Embedding model reviewed once at purchase. Evidence: Third-party review TPR-114 (SYNTHETIC)",
+    "security_control": "SR-6",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Hiring Office (SYNTHETIC)",
+    "point_of_contact": "Procurement Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 3.1 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MANAGE 3.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (ARM-DEMO, High impact, moderate risk gap). Mapped SP 800-53 controls: SR-6, SA-9 (author's mapping, not NIST's)."
+  }
+]

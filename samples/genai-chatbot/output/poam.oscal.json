@@ -1,0 +1,1476 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "aeed4edc-e5f5-57ed-9d73-d3a23f615b27",
+    "metadata": {
+      "title": "AI RMF POA&M: Benefits Help Chat (SYNTHETIC)",
+      "last-modified": "2026-11-26T00:00:00Z",
+      "version": "0.2.0",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "generator",
+          "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+          "value": "ai-impact-assessor 0.2.0"
+        },
+        {
+          "name": "catalog",
+          "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+          "value": "NIST AI 100-1 1.0"
+        },
+        {
+          "name": "impact-level",
+          "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+          "value": "Moderate"
+        }
+      ],
+      "remarks": "Gaps against the NIST AI RMF 1.0 Core. The impact level uses this tool's own rules and is not a federal high-impact determination. SP 800-53 controls are the author's mapping, not NIST's."
+    },
+    "system-id": {
+      "identifier-type": "http://ietf.org/rfc/rfc4122",
+      "id": "2e7050bb-e7dc-5f35-af4c-323cf8aaa158"
+    },
+    "observations": [
+      {
+        "uuid": "5ff5aba3-7aac-522b-8d35-166627737fdf",
+        "title": "MEASURE 1.3 assessed as missing",
+        "description": "Recorded status: missing. No independent red team.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 1.3"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "7514e950-04c8-50b5-926b-2fee6b547561",
+        "title": "MEASURE 2.11 assessed as missing",
+        "description": "Recorded status: missing. Answer quality not compared across languages offered.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.11"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "2e5f9506-ac8b-5bf0-b5f8-30d4d9fa69e2",
+        "title": "MANAGE 3.2 assessed as missing",
+        "description": "Recorded status: missing. Vendor model updates go live without regression testing.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 3.2"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "1f858bc9-43a6-55a5-a315-42fc1389e06a",
+        "title": "GOVERN 1.7 assessed as partial",
+        "description": "Recorded status: partial. Retirement steps exist for the web app, not for the model prompt and retrieval index. Evidence: Web app retirement checklist (SYNTHETIC)",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 1.7"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "222542e5-541b-541f-82f5-9fe314c8aa1e",
+        "title": "GOVERN 3.1 assessed as partial",
+        "description": "Recorded status: partial. Program staff and engineers involved; no plain-language or accessibility reviewer.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 3.1"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "52b4dfb2-2f0c-5fba-9bce-22d850587447",
+        "title": "GOVERN 6.2 assessed as partial",
+        "description": "Recorded status: partial. Static FAQ page shown if the model API is down; no tested failover. Evidence: Runbook RB-CHAT-1 (SYNTHETIC)",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 6.2"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "93ba0f61-6176-5c0d-a9ff-7e2316d7afd3",
+        "title": "MAP 1.2 assessed as partial",
+        "description": "Recorded status: partial. No program-policy expert reviews answers.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP 1.2"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "68af131c-6ec2-5025-90ed-9d61b100ad4f",
+        "title": "MAP 4.1 assessed as partial",
+        "description": "Recorded status: partial. Vendor terms reviewed; vendor training data and filtering not disclosed. Evidence: Vendor review VR-881 (SYNTHETIC)",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP 4.1"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "5a163b43-a1ec-5310-8735-7e454fba44ac",
+        "title": "MEASURE 2.5 assessed as partial",
+        "description": "Recorded status: partial. Answer accuracy checked on a fixed question set; no check of retrieval grounding. Evidence: Evaluation results ER-CHAT-3 (SYNTHETIC)",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.5"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "3d5152d1-2769-5e15-96c6-e0740a747d2b",
+        "title": "MEASURE 2.7 assessed as partial",
+        "description": "Recorded status: partial. Web app pen-tested; prompt injection not tested. Evidence: Penetration test report PT-2026-11 (SYNTHETIC)",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.7"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "0cf62e0a-9f43-597d-a584-5d7a1f87efaa",
+        "title": "MEASURE 3.2 assessed as partial",
+        "description": "Recorded status: partial. Hard-to-measure risks discussed at review; not tracked.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 3.2"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "53e113c9-b1d1-5869-8851-3f6da9421e4f",
+        "title": "MEASURE 4.2 assessed as partial",
+        "description": "Recorded status: partial. Marked met, but no evidence is cited.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 4.2"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "c2bdb502-368d-540a-9ccd-090777920f9e",
+        "title": "MANAGE 3.1 assessed as partial",
+        "description": "Recorded status: partial. Vendor model version changes not monitored. Evidence: Vendor review VR-881 (SYNTHETIC)",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 3.1"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      },
+      {
+        "uuid": "df00f87b-384f-5fd8-8f3b-3b5eb1fd788a",
+        "title": "MANAGE 4.2 assessed as partial",
+        "description": "Recorded status: partial. Improvements made from feedback; not measured.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 4.2"
+          }
+        ],
+        "methods": [
+          "EXAMINE"
+        ],
+        "collected": "2026-11-26T00:00:00Z"
+      }
+    ],
+    "risks": [
+      {
+        "uuid": "2610223e-b809-5a5a-9907-0e61edd55ee6",
+        "title": "MEASURE 1.3 outcome not met",
+        "description": "AI RMF 1.0 outcome MEASURE 1.3: Internal experts who did not serve as front-line developers for the system and/or independent assessors are involved in regular assessments and updates. Domain experts, users, AI actors external to the team that developed or deployed the AI system, and affected communities are consulted in support of assessments as necessary per organizational risk tolerance.",
+        "statement": "No independent red team. On a Moderate impact AI system this gap is rated moderate risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 1.3"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "moderate"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Security Operations Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-2(1)"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-7(1)"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "5ff5aba3-7aac-522b-8d35-166627737fdf"
+          }
+        ],
+        "deadline": "2027-03-31T23:59:59Z"
+      },
+      {
+        "uuid": "3d05ed9f-33a2-591e-ab0f-0939aead5460",
+        "title": "MEASURE 2.11 outcome not met",
+        "description": "AI RMF 1.0 outcome MEASURE 2.11: Fairness and bias \u2013 as identified in the MAP function \u2013 are evaluated and results are documented.",
+        "statement": "Answer quality not compared across languages offered. On a Moderate impact AI system this gap is rated moderate risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.11"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "moderate"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "7514e950-04c8-50b5-926b-2fee6b547561"
+          }
+        ],
+        "deadline": "2027-02-28T23:59:59Z"
+      },
+      {
+        "uuid": "a46b1220-94b8-5464-9be6-df6798fc53e8",
+        "title": "MANAGE 3.2 outcome not met",
+        "description": "AI RMF 1.0 outcome MANAGE 3.2: Pre-trained models which are used for development are monitored as part of AI system regular monitoring and maintenance.",
+        "statement": "Vendor model updates go live without regression testing. On a Moderate impact AI system this gap is rated moderate risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 3.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "moderate"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-4"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-7"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "2e5f9506-ac8b-5bf0-b5f8-30d4d9fa69e2"
+          }
+        ],
+        "deadline": "2027-01-31T23:59:59Z"
+      },
+      {
+        "uuid": "c5dbad36-98eb-5c8d-a407-910b11fa3a18",
+        "title": "GOVERN 1.7 outcome not met",
+        "description": "AI RMF 1.0 outcome GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization's trustworthiness.",
+        "statement": "Retirement steps exist for the web app, not for the model prompt and retrieval index. Evidence: Web app retirement checklist (SYNTHETIC) On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 1.7"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-3"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-12"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "1f858bc9-43a6-55a5-a315-42fc1389e06a"
+          }
+        ],
+        "deadline": "2027-03-31T23:59:59Z"
+      },
+      {
+        "uuid": "50ca0498-50bd-51bf-aee1-96f364ea8361",
+        "title": "GOVERN 3.1 outcome not met",
+        "description": "AI RMF 1.0 outcome GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).",
+        "statement": "Program staff and engineers involved; no plain-language or accessibility reviewer. On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 3.1"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "222542e5-541b-541f-82f5-9fe314c8aa1e"
+          }
+        ],
+        "deadline": "2027-02-28T23:59:59Z"
+      },
+      {
+        "uuid": "17e8ba0f-f8b3-5b49-a3c9-07bbec52dd2a",
+        "title": "GOVERN 6.2 outcome not met",
+        "description": "AI RMF 1.0 outcome GOVERN 6.2: Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk.",
+        "statement": "Static FAQ page shown if the model API is down; no tested failover. Evidence: Runbook RB-CHAT-1 (SYNTHETIC) On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 6.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CP-2"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-9"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "52b4dfb2-2f0c-5fba-9bce-22d850587447"
+          }
+        ],
+        "deadline": "2027-02-28T23:59:59Z"
+      },
+      {
+        "uuid": "3f306bf0-5814-5f97-ad4a-cd1bee90f00c",
+        "title": "MAP 1.2 outcome not met",
+        "description": "AI RMF 1.0 outcome MAP 1.2: Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented. Opportunities for interdisciplinary collaboration are prioritized.",
+        "statement": "No program-policy expert reviews answers. On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP 1.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Program Policy Lead"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "93ba0f61-6176-5c0d-a9ff-7e2316d7afd3"
+          }
+        ],
+        "deadline": "2027-01-31T23:59:59Z"
+      },
+      {
+        "uuid": "97aa0c45-d7fb-5be0-93bd-bdf470c4c640",
+        "title": "MAP 4.1 outcome not met",
+        "description": "AI RMF 1.0 outcome MAP 4.1: Approaches for mapping AI technology and legal risks of its components \u2013 including the use of third-party data or software \u2013 are in place, followed, and documented, as are risks of infringement of a third party's intellectual property or other rights.",
+        "statement": "Vendor terms reviewed; vendor training data and filtering not disclosed. Evidence: Vendor review VR-881 (SYNTHETIC) On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP 4.1"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Procurement Lead"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-3"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-6"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-4"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "68af131c-6ec2-5025-90ed-9d61b100ad4f"
+          }
+        ],
+        "deadline": "2027-03-31T23:59:59Z"
+      },
+      {
+        "uuid": "e6324a88-9017-5ed2-b90d-f7bb8b6a0614",
+        "title": "MEASURE 2.5 outcome not met",
+        "description": "AI RMF 1.0 outcome MEASURE 2.5: The AI system to be deployed is demonstrated to be valid and reliable. Limitations of the generalizability beyond the conditions under which the technology was developed are documented.",
+        "statement": "Answer accuracy checked on a fixed question set; no check of retrieval grounding. Evidence: Evaluation results ER-CHAT-3 (SYNTHETIC) On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.5"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-11"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "5a163b43-a1ec-5310-8735-7e454fba44ac"
+          }
+        ],
+        "deadline": "2027-01-31T23:59:59Z"
+      },
+      {
+        "uuid": "32c0f927-8ba3-501f-99d3-9789fb8c0390",
+        "title": "MEASURE 2.7 outcome not met",
+        "description": "AI RMF 1.0 outcome MEASURE 2.7: AI system security and resilience \u2013 as identified in the MAP function \u2013 are evaluated and documented.",
+        "statement": "Web app pen-tested; prompt injection not tested. Evidence: Penetration test report PT-2026-11 (SYNTHETIC) On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.7"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Security Operations Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-8"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "RA-5"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-2"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "3d5152d1-2769-5e15-96c6-e0740a747d2b"
+          }
+        ],
+        "deadline": "2027-01-31T23:59:59Z"
+      },
+      {
+        "uuid": "e566f3ad-93ca-51fb-89f8-2d5c51cb0ed1",
+        "title": "MEASURE 3.2 outcome not met",
+        "description": "AI RMF 1.0 outcome MEASURE 3.2: Risk tracking approaches are considered for settings where AI risks are difficult to assess using currently available measurement techniques or where metrics are not yet available.",
+        "statement": "Hard-to-measure risks discussed at review; not tracked. On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 3.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "RA-3"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "0cf62e0a-9f43-597d-a584-5d7a1f87efaa"
+          }
+        ],
+        "deadline": "2027-03-31T23:59:59Z"
+      },
+      {
+        "uuid": "d1b04a9a-9cf4-534c-8758-a0d87de65cea",
+        "title": "MEASURE 4.2 outcome not met",
+        "description": "AI RMF 1.0 outcome MEASURE 4.2: Measurement results regarding AI system trustworthiness in deployment context(s) and across the AI lifecycle are informed by input from domain experts and relevant AI actors to validate whether the system is performing consistently as intended. Results are documented.",
+        "statement": "Marked met, but no evidence is cited. On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 4.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-2"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "53e113c9-b1d1-5869-8851-3f6da9421e4f"
+          }
+        ]
+      },
+      {
+        "uuid": "74c40b9f-18f2-5fdb-919e-47ee98ef216f",
+        "title": "MANAGE 3.1 outcome not met",
+        "description": "AI RMF 1.0 outcome MANAGE 3.1: AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.",
+        "statement": "Vendor model version changes not monitored. Evidence: Vendor review VR-881 (SYNTHETIC) On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 3.1"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Procurement Lead"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-6"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-9"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "c2bdb502-368d-540a-9ccd-090777920f9e"
+          }
+        ],
+        "deadline": "2027-02-28T23:59:59Z"
+      },
+      {
+        "uuid": "8d317752-6019-53cf-b8f5-d68819945c9f",
+        "title": "MANAGE 4.2 outcome not met",
+        "description": "AI RMF 1.0 outcome MANAGE 4.2: Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors.",
+        "statement": "Improvements made from feedback; not measured. On a Moderate impact AI system this gap is rated low risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 4.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "impact-level",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Moderate"
+          },
+          {
+            "name": "point-of-contact",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "Digital Services Manager"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CM-3"
+          }
+        ],
+        "status": "open",
+        "related-observations": [
+          {
+            "observation-uuid": "df00f87b-384f-5fd8-8f3b-3b5eb1fd788a"
+          }
+        ],
+        "deadline": "2027-03-31T23:59:59Z"
+      }
+    ],
+    "poam-items": [
+      {
+        "uuid": "a45a6ebf-7b2e-5ab0-9032-e7f9107d0edb",
+        "title": "MEASURE 1.3: missing (moderate risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MEASURE 1.3: Internal experts who did not serve as front-line developers for the system and/or independent assessors are involved in regular assessments and updates. Domain experts, users, AI actors external to the team that developed or deployed the AI system, and affected communities are consulted in support of assessments as necessary per organizational risk tolerance.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 1.3"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "moderate"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-2(1)"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-7(1)"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "5ff5aba3-7aac-522b-8d35-166627737fdf"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "2610223e-b809-5a5a-9907-0e61edd55ee6"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "11b26265-ecad-5c21-a91d-535b892cd5ce",
+        "title": "MEASURE 2.11: missing (moderate risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MEASURE 2.11: Fairness and bias \u2013 as identified in the MAP function \u2013 are evaluated and results are documented.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.11"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "moderate"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "7514e950-04c8-50b5-926b-2fee6b547561"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "3d05ed9f-33a2-591e-ab0f-0939aead5460"
+          }
+        ]
+      },
+      {
+        "uuid": "93234cde-ef9d-5077-a1da-542509ced9bd",
+        "title": "MANAGE 3.2: missing (moderate risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MANAGE 3.2: Pre-trained models which are used for development are monitored as part of AI system regular monitoring and maintenance.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 3.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "moderate"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-4"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-7"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "2e5f9506-ac8b-5bf0-b5f8-30d4d9fa69e2"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "a46b1220-94b8-5464-9be6-df6798fc53e8"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "7d8a9edc-7ec4-590f-93b2-58f0aa8970c0",
+        "title": "GOVERN 1.7: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome GOVERN 1.7: Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization's trustworthiness.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 1.7"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-3"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-12"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "1f858bc9-43a6-55a5-a315-42fc1389e06a"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "c5dbad36-98eb-5c8d-a407-910b11fa3a18"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "6e2c3756-824b-5a89-9241-1325366c030f",
+        "title": "GOVERN 3.1: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome GOVERN 3.1: Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 3.1"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "222542e5-541b-541f-82f5-9fe314c8aa1e"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "50ca0498-50bd-51bf-aee1-96f364ea8361"
+          }
+        ]
+      },
+      {
+        "uuid": "de7a3f23-6fbd-5feb-821c-939df04c2335",
+        "title": "GOVERN 6.2: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome GOVERN 6.2: Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN 6.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "GOVERN"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CP-2"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-9"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "52b4dfb2-2f0c-5fba-9bce-22d850587447"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "17e8ba0f-f8b3-5b49-a3c9-07bbec52dd2a"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "7ae3d3c8-96a5-53fe-ab46-0dac7a38f0a4",
+        "title": "MAP 1.2: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MAP 1.2: Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented. Opportunities for interdisciplinary collaboration are prioritized.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP 1.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "93ba0f61-6176-5c0d-a9ff-7e2316d7afd3"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "3f306bf0-5814-5f97-ad4a-cd1bee90f00c"
+          }
+        ]
+      },
+      {
+        "uuid": "113e91a6-debe-56db-b4b0-474d1d9981ab",
+        "title": "MAP 4.1: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MAP 4.1: Approaches for mapping AI technology and legal risks of its components \u2013 including the use of third-party data or software \u2013 are in place, followed, and documented, as are risks of infringement of a third party's intellectual property or other rights.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP 4.1"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MAP"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-3"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-6"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-4"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "68af131c-6ec2-5025-90ed-9d61b100ad4f"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "97aa0c45-d7fb-5be0-93bd-bdf470c4c640"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "5a7b37aa-24ca-5cfd-bce9-9955dc1c1da1",
+        "title": "MEASURE 2.5: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MEASURE 2.5: The AI system to be deployed is demonstrated to be valid and reliable. Limitations of the generalizability beyond the conditions under which the technology was developed are documented.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.5"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-11"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "5a163b43-a1ec-5310-8735-7e454fba44ac"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "e6324a88-9017-5ed2-b90d-f7bb8b6a0614"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "369aada1-477e-5820-9e21-1056f6505374",
+        "title": "MEASURE 2.7: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MEASURE 2.7: AI system security and resilience \u2013 as identified in the MAP function \u2013 are evaluated and documented.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 2.7"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-8"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "RA-5"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-2"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "3d5152d1-2769-5e15-96c6-e0740a747d2b"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "32c0f927-8ba3-501f-99d3-9789fb8c0390"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "c6a67ded-b983-560c-a6ce-3291a8567df5",
+        "title": "MEASURE 3.2: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MEASURE 3.2: Risk tracking approaches are considered for settings where AI risks are difficult to assess using currently available measurement techniques or where metrics are not yet available.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 3.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "RA-3"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "0cf62e0a-9f43-597d-a584-5d7a1f87efaa"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "e566f3ad-93ca-51fb-89f8-2d5c51cb0ed1"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "764b211b-c6df-5305-a208-84fea836e7d9",
+        "title": "MEASURE 4.2: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MEASURE 4.2: Measurement results regarding AI system trustworthiness in deployment context(s) and across the AI lifecycle are informed by input from domain experts and relevant AI actors to validate whether the system is performing consistently as intended. Results are documented.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE 4.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MEASURE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CA-2"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "53e113c9-b1d1-5869-8851-3f6da9421e4f"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "d1b04a9a-9cf4-534c-8758-a0d87de65cea"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "0d095a17-c71e-5c1e-ac0b-cd7cebb514be",
+        "title": "MANAGE 3.1: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MANAGE 3.1: AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 3.1"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SR-6"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "SA-9"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "c2bdb502-368d-540a-9ccd-090777920f9e"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "74c40b9f-18f2-5fdb-919e-47ee98ef216f"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      },
+      {
+        "uuid": "d7cd6e52-2ec3-5cb9-aea2-1883ff2d94f1",
+        "title": "MANAGE 4.2: partial (low risk)",
+        "description": "Put in place and evidence AI RMF 1.0 outcome MANAGE 4.2: Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors.",
+        "props": [
+          {
+            "name": "ai-rmf-subcategory",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE 4.2"
+          },
+          {
+            "name": "ai-rmf-function",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "MANAGE"
+          },
+          {
+            "name": "gap-risk",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "low"
+          },
+          {
+            "name": "mapped-sp800-53-control",
+            "ns": "https://github.com/JulietRodriguez/ai-impact-assessor/ns/oscal",
+            "value": "CM-3"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "df00f87b-384f-5fd8-8f3b-3b5eb1fd788a"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "8d317752-6019-53cf-b8f5-d68819945c9f"
+          }
+        ],
+        "remarks": "mapped-sp800-53-control values are the author's mapping, not a NIST crosswalk."
+      }
+    ]
+  }
+}
