@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JulietRodriguez/ai-impact-assessor/schemas/profile.schema.json",
+  "title": "AI system profile for ai-impact-assessor",
+  "description": "What an AI system is, who it affects, how people oversee it, and the assessed status of each NIST AI RMF 1.0 subcategory. Use synthetic or approved data only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "system", "data_sources", "affected_people", "decisions", "human_oversight", "assessment"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "owner", "purpose", "lifecycle_stage", "ai_type", "model_type", "external_facing"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "maxLength": 64},
+        "name": {"$ref": "#/$defs/text"},
+        "owner": {"$ref": "#/$defs/text"},
+        "purpose": {"$ref": "#/$defs/text", "description": "What the system is for, in a sentence or two."},
+        "lifecycle_stage": {"enum": ["design", "development", "deployment", "operation", "retired"]},
+        "ai_type": {"enum": ["predictive", "generative"], "description": "Predictive: scores, classifies or forecasts. Generative: produces text, images, audio, video or code."},
+        "model_type": {"$ref": "#/$defs/text", "description": "For example 'gradient-boosted decision trees' or 'large language model with retrieval'."},
+        "external_facing": {"type": "boolean", "description": "People outside the organization use the system or see its output directly."}
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "sensitivity"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "description": {"$ref": "#/$defs/text"},
+          "sensitivity": {"enum": ["public", "internal", "pii", "sensitive_pii"]}
+        }
+      }
+    },
+    "affected_people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["group", "description", "scale"],
+        "properties": {
+          "group": {"$ref": "#/$defs/text"},
+          "description": {"$ref": "#/$defs/text"},
+          "scale": {"enum": ["individuals", "organization", "public"]}
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "description": "Decisions the system makes or supports. An empty list means the system informs no decisions about people.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["description", "ai_role", "effect", "affects_safety"],
+        "properties": {
+          "description": {"$ref": "#/$defs/text"},
+          "ai_role": {"enum": ["principal_basis", "contributing", "informational"], "description": "principal_basis: the AI's output is the main basis for the decision. contributing: one input among others. informational: background only."},
+          "effect": {"enum": ["legal", "material", "binding", "significant", "minor"], "description": "The decision's effect on the people it concerns."},
+          "affects_safety": {"type": "boolean"}
+        }
+      }
+    },
+    "human_oversight": {
+      "type": "array",
+      "description": "Where people review, approve or can override the system. An empty list means none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["point", "type", "can_override"],
+        "properties": {
+          "point": {"$ref": "#/$defs/text"},
+          "type": {"enum": ["in_the_loop", "on_the_loop", "after_the_fact"]},
+          "can_override": {"type": "boolean"}
+        }
+      }
+    },
+    "third_party_models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "provider", "kind"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "provider": {"$ref": "#/$defs/text"},
+          "kind": {"enum": ["vendor", "open_source", "foundation_api"]},
+          "version": {"type": "string"}
+        }
+      }
+    },
+    "generative": {
+      "type": "object",
+      "description": "Required when system.ai_type is generative.",
+      "additionalProperties": false,
+      "required": ["modalities", "open_ended", "trains_or_fine_tunes", "publishes_output"],
+      "properties": {
+        "modalities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["text", "code", "image", "audio", "video"]}},
+        "open_ended": {"type": "boolean", "description": "Users can ask for anything, not only a fixed task."},
+        "trains_or_fine_tunes": {"type": "boolean", "description": "The organization trains or fine-tunes the model itself."},
+        "publishes_output": {"type": "boolean", "description": "Output is published or sent outside the organization without a person reviewing each item."}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assessed_on", "assessor", "subcategories"],
+      "properties": {
+        "assessed_on": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "assessor": {"$ref": "#/$defs/text"},
+        "subcategories": {
+          "type": "object",
+          "description": "AI RMF 1.0 subcategory ID (for example 'GOVERN 1.1') to its assessed status. Subcategories left out are reported as missing (not assessed).",
+          "propertyNames": {"pattern": "^(GOVERN|MAP|MEASURE|MANAGE) \\d+\\.\\d+$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status"],
+            "properties": {
+              "status": {"enum": ["met", "partial", "missing", "not_applicable"]},
+              "evidence": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+              "notes": {"type": "string"},
+              "owner": {"type": "string"},
+              "due": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"system": {"properties": {"ai_type": {"const": "generative"}}}}},
+      "then": {"required": ["generative"]},
+      "else": {"not": {"required": ["generative"]}}
+    }
+  ],
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"}
+  }
+}
