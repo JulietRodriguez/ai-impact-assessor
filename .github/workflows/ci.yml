@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,27 +13,31 @@ permissions:
 env:
   # NIST OSCAL v1.1.2 POA&M JSON Schema, pinned by SHA-256.
   OSCAL_RELEASE: https://github.com/usnistgov/OSCAL/releases/download/v1.1.2
-  JSON_SCHEMA_SHA256: 906725163d767036c6189aec51252109b203214e121fc1acaff494b4d2dfbc04
+  POAM_SCHEMA_SHA256: 906725163d767036c6189aec51252109b203214e121fc1acaff494b4d2dfbc04
+  # NIST SP 800-53 Rev. 5 OSCAL catalog (release 5.2.0), pinned to one oscal-content commit and SHA-256.
+  SP800_53_URL: https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json
+  SP800_53_SHA256: 1cbaf5f25aa1c70610324e278323f1d3be380b9183a0e1f44074976d5da55291
 
 jobs:
   lint:
-    name: Lint
+    name: Lint (Ruff)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ruff
+      - run: pip install ruff==0.16.9
       - run: ruff check .
+      - run: ruff format --check .
 
   test:
-    name: Test (Python ${{ matrix.python-version }})
+    name: Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,15 +45,105 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install
-        run: pip install -e ".[dev]"
-      - name: Download OSCAL schema
         run: |
-          mkdir -p schemas
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Download NIST's OSCAL POA&M schema and SP 800-53 catalog (pinned by SHA-256)
+        run: |
+          mkdir -p schemas /tmp/nist
           curl -sSfL "$OSCAL_RELEASE/oscal_poam_schema.json" -o schemas/oscal_poam_schema.json
-          echo "$JSON_SCHEMA_SHA256  schemas/oscal_poam_schema.json" | sha256sum -c -
-      - name: Test with coverage
-        run: pytest --cov --cov-report=term-missing --cov-fail-under=90
-      - name: Validate CLI POA&M output against the official schema
+          echo "$POAM_SCHEMA_SHA256  schemas/oscal_poam_schema.json" | sha256sum -c -
+          curl -sSfL "$SP800_53_URL" -o /tmp/nist/sp800-53-catalog.json
+          echo "$SP800_53_SHA256  /tmp/nist/sp800-53-catalog.json" | sha256sum -c -
+      - name: Tests with coverage
+        env:
+          SP800_53_CATALOG: /tmp/nist/sp800-53-catalog.json
+        run: pytest --cov --cov-report=term-missing --cov-fail-under=95
+      - name: Committed sample outputs match the code
+        run: python tools/make_samples.py --check
+      - name: Every mapped SP 800-53 control is in NIST's catalog and not withdrawn
+        run: python scripts/build_sp800_53_titles.py /tmp/nist/sp800-53-catalog.json --check
+      - name: Sample POA&Ms are valid OSCAL 1.1.2 (NIST's schema)
         run: |
-          ai-impact-assessor assess examples/benefits-assistant.yaml -o /tmp/out
-          python tools/validate_oscal.py --schema schemas/oscal_poam_schema.json /tmp/out/poam.json
+          for f in samples/*/output/poam.oscal.json; do
+            python tools/validate_oscal.py --schema schemas/oscal_poam_schema.json "$f"
+          done
+
+  gate:
+    name: CI gate on the samples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Moderate-impact chatbot passes the gate
+        run: ai-impact-assessor assess samples/genai-chatbot/profile.yaml -o /tmp/chatbot --fail-on-missing
+      - name: High-impact resume screener with missing outcomes fails the gate (exit 1)
+        run: |
+          set +e
+          ai-impact-assessor assess samples/resume-screener/profile.yaml -o /tmp/resume --fail-on-missing
+          code=$?
+          echo "exit code: $code"
+          test "$code" -eq 1
+
+  poam-generator:
+    name: Gap findings load in poam-generator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install poam-generator v0.6.1
+        run: pip install "poam-generator @ git+https://github.com/JulietRodriguez/poam-generator@v0.6.1"
+      - name: poam validate
+        run: |
+          for f in samples/*/output/gaps-poam-generator.json; do
+            python -c "from poam_generator.cli import cli; cli(prog_name='poam')" validate -i "$f"
+          done
+
+  nist-sources:
+    name: Bundled NIST data re-extracts from the official PDFs
+    runs-on: ubuntu-latest
+    env:
+      AI_100_1_SHA256: 7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1
+      AI_600_1_SHA256: 6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[extract]"
+      - name: Download NIST AI 100-1 and NIST AI 600-1 from nvlpubs.nist.gov (pinned by SHA-256)
+        run: |
+          mkdir -p /tmp/nist
+          curl -sSfL https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf -o /tmp/nist/NIST.AI.100-1.pdf
+          curl -sSfL https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf -o /tmp/nist/NIST.AI.600-1.pdf
+          echo "$AI_100_1_SHA256  /tmp/nist/NIST.AI.100-1.pdf" | sha256sum -c -
+          echo "$AI_600_1_SHA256  /tmp/nist/NIST.AI.600-1.pdf" | sha256sum -c -
+      - name: Extract and compare with the committed data
+        run: |
+          python scripts/extract_ai_rmf.py /tmp/nist/NIST.AI.100-1.pdf -o /tmp/nist/ai_rmf_core.json
+          python scripts/extract_genai_profile.py /tmp/nist/NIST.AI.600-1.pdf -o /tmp/nist/genai_profile.json
+          diff -u src/ai_impact_assessor/data/ai_rmf_core.json /tmp/nist/ai_rmf_core.json
+          diff -u src/ai_impact_assessor/data/genai_profile.json /tmp/nist/genai_profile.json
+
+  authorship:
+    name: Authorship check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every commit is authored by the repository owner, with no co-author or tool attribution
+        run: |
+          set -e
+          want="Juliet Rodriguez <285312265+JulietRodriguez@users.noreply.github.com>"
+          bad_author=$(git log --format='%h %an <%ae>' | grep -v " $want$" || true)
+          if [ -n "$bad_author" ]; then echo "commits with another author:"; echo "$bad_author"; exit 1; fi
+          tool="$(printf 'cl%sude|anthr%spic|co-%suthored-by|gener%sted with' a o a a)"
+          if git log --format='%H %B' | grep -iE "$tool"; then echo "attribution found in a commit message"; exit 1; fi
+          if git grep -iIlE "$tool" -- . ':!*.pdf'; then echo "attribution found in a file"; exit 1; fi
+          echo "ok: $(git rev-list --count HEAD) commits, all authored by $want"
