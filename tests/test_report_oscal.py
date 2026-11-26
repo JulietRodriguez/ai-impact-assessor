@@ -1,119 +1,159 @@
 import json
 import os
 import sys
-import uuid
-from datetime import date
 from pathlib import Path
 
 import pytest
 
 from ai_impact_assessor.assess import assess
-from ai_impact_assessor.catalog import load_catalog
+from ai_impact_assessor.export import to_findings
 from ai_impact_assessor.oscal import NoGapsError, to_poam, to_poam_json
-from ai_impact_assessor.profile import load_profile, parse_profile
-from ai_impact_assessor.report import DISCLAIMER, SUMMARY_NOTE, to_dict, to_json, to_markdown
+from ai_impact_assessor.profile import load_profile
+from ai_impact_assessor.report import LIMITS, to_dict, to_json, to_markdown
 
-from .conftest import EXAMPLE_PROFILE, ROOT
+from .conftest import CHATBOT, RESUME, ROOT
 
-SCHEMA_DIR = Path(os.environ.get("OSCAL_SCHEMA_DIR", ROOT / "schemas"))
-POAM_SCHEMA = SCHEMA_DIR / "oscal_poam_schema.json"
+# The 14 fields and allowed values poam-generator's validator checks (poam-generator v0.6.1,
+# src/poam_generator/models.py). CI also runs poam-generator's own `poam validate`.
+POAM_GENERATOR_FIELDS = [
+    "weakness_name",
+    "weakness_description",
+    "security_control",
+    "severity",
+    "source",
+    "detection_date",
+    "scheduled_completion",
+    "office_org",
+    "point_of_contact",
+    "resources_required",
+    "remediation_plan",
+    "milestones",
+    "status",
+    "comments",
+]
+
+POAM_SCHEMA = os.environ.get("OSCAL_POAM_SCHEMA", str(ROOT / "schemas" / "oscal_poam_schema.json"))
 
 
-@pytest.fixture
-def example(catalog):
-    return assess(load_profile(EXAMPLE_PROFILE, known_ids=set(catalog.subcategories)), catalog)
+@pytest.fixture(scope="module")
+def resume(real_catalog_module):
+    return assess(load_profile(RESUME, known_ids=set(real_catalog_module.subcategories)), real_catalog_module)
 
 
-def test_markdown_sections(example):
-    md = to_markdown(example, today=date(2026, 11, 19))
+@pytest.fixture(scope="module")
+def chatbot(real_catalog_module):
+    return assess(load_profile(CHATBOT, known_ids=set(real_catalog_module.subcategories)), real_catalog_module)
+
+
+@pytest.fixture(scope="module")
+def real_catalog_module():
+    from ai_impact_assessor.catalog import load_catalog
+
+    return load_catalog()
+
+
+def test_resume_sample_results(resume):
+    assert resume.impact.level == "High" and resume.impact.m25_21_shape
+    assert resume.genai_risks == []
+    assert len(resume.gaps) == 46 and resume.gap_counts() == {"high": 28, "moderate": 18, "low": 0}
+    assert len(resume.gate_failures) == 28 and resume.overall == 47.1
+    assert resume.warnings == ["MEASURE 2.5: marked met with no evidence; scored as partial."]
+
+
+def test_chatbot_sample_results(chatbot):
+    assert chatbot.impact.level == "Moderate" and not chatbot.impact.m25_21_shape
+    assert [r.id for r in chatbot.genai_risks] == [
+        "GAI-02",
+        "GAI-03",
+        "GAI-04",
+        "GAI-06",
+        "GAI-07",
+        "GAI-08",
+        "GAI-09",
+        "GAI-12",
+    ]
+    assert chatbot.gate_failures == [] and chatbot.gap_counts() == {"high": 0, "moderate": 3, "low": 11}
+
+
+def test_markdown_report_sections_and_disclaimers(resume, chatbot):
+    md = to_markdown(resume)
     for heading in (
-        "# AI Impact Assessment: Benefits Eligibility Assistant",
-        "## Impact tier",
+        "## Summary",
+        "## System",
+        "## Impact level",
         "## Coverage by function",
         "## Gaps",
+        "## Met",
         "## Not applicable",
         "## Warnings",
+        "## About the SP 800-53 mapping",
+        "## Sources",
+        "## Limits",
     ):
         assert heading in md
-    assert "**Date:** 2026-11-19" in md
-    assert "(ExampleAI Inc.)" in md
-    assert "**Total: 9 → High**" in md
-    assert DISCLAIMER in md
-    assert "| MEASURE 2.12 | **None given** |" in md
+    assert "## Generative AI risks" not in md
+    assert "CI gate | FAIL: 28 outcomes missing" in md
+    assert "M-25-21" in md and "This tool doesn't make the determination." in md
+    assert "Juliet Rodriguez's own" in md and "7576edb5" in md
+    assert "| high | GOVERN 1.7 | missing |" in md and "SA-3, SR-12" in md
+    for limit in LIMITS:
+        assert limit in md
+    gen = to_markdown(chatbot)
+    assert "## Generative AI risks (NIST AI 600-1)" in gen and "Not flagged: GAI-01" in gen
+    assert "| GAI-02 Confabulation (§2.2) |" in gen
 
 
-def test_summary_note_only_for_summary_catalog(example):
-    assert SUMMARY_NOTE not in to_markdown(example)
-    bundled = load_catalog()
-    a = assess(load_profile(EXAMPLE_PROFILE, known_ids=set(bundled.subcategories)), bundled)
-    md = to_markdown(a)
-    assert SUMMARY_NOTE in md
-    assert "NIST AI 100-1 1.0" in md
+def test_json_results(resume):
+    d = json.loads(to_json(resume))
+    assert d["impact"]["level"] == "High" and d["gate"]["failures"][0] == "GOVERN 1.7"
+    assert len(d["subcategories"]) == 72 and d["coverage"]["overall_percent"] == 47.1
+    gap = next(g for g in d["gaps"] if g["subcategory"] == "MANAGE 1.3")
+    assert gap["sp800_53"] == [
+        {"id": "RA-7", "title": "Risk Response"},
+        {"id": "CA-5", "title": "Plan of Action and Milestones"},
+    ]
+    assert d["sp800_53_mapping"]["official"] is False
+    assert to_dict(resume)["catalog"]["text_type"] == "verbatim"
 
 
-def test_markdown_escapes_pipes(all_implemented, catalog):
-    all_implemented["practices"]["MAP 1.1"] = {"status": "partial", "notes": "a | b"}
-    md = to_markdown(assess(parse_profile(all_implemented), catalog))
-    assert "a \\| b" in md
+def test_findings_for_poam_generator(resume):
+    findings = to_findings(resume)
+    assert len(findings) == 46
+    for f in findings:
+        assert set(f) == set(POAM_GENERATOR_FIELDS) and all(f[k] not in ("", None, []) for k in f)
+        assert f["severity"] in {"High", "Medium", "Low"} and f["status"] == "Open" and f["source"] == "Audit"
+    by = {f["weakness_name"]: f for f in findings}
+    g17 = by["AI RMF GOVERN 1.7: missing"]
+    assert g17["security_control"] == "SA-3" and g17["scheduled_completion"] == "2027-04-30"
+    assert g17["point_of_contact"] == "ML Platform Manager" and "author's mapping" in g17["comments"]
+    m211 = by["AI RMF MEASURE 2.11: missing"]
+    assert m211["security_control"] == "AI RMF MEASURE 2.11" and "No SP 800-53 control" in m211["comments"]
+    partial = by["AI RMF MEASURE 2.5: partial"]  # no due date: assessed_on + 90 days for Medium
+    assert partial["severity"] == "Medium" and partial["scheduled_completion"] == "2027-02-24"
 
 
-def test_markdown_no_gaps_and_override(all_implemented, catalog):
-    all_implemented["impact_factors"].update(decision_role="determinative", affects_rights_or_safety=True)
-    md = to_markdown(assess(parse_profile(all_implemented), catalog))
-    assert "No gaps" in md
-    assert "> Determinative decisions" in md
-    assert "## Warnings" not in md
-
-
-def test_json_results(example):
-    d = json.loads(to_json(example))
-    assert d["impact"]["tier"] == "High"
-    assert d["coverage"]["overall_percent"] == example.overall
-    assert len(d["gaps"]) == len(example.gaps)
-    assert d["gap_counts"] == example.gap_counts()
-    assert d["catalog"]["identifier"] == "SYNTHETIC-TEST"
-    assert to_dict(example)["system"]["vendor"] == "ExampleAI Inc."
-
-
-def test_poam_structure(example):
-    doc = to_poam(example, now="2026-11-19T00:00:00Z")["plan-of-action-and-milestones"]
-    n = len(example.gaps)
-    assert len(doc["poam-items"]) == len(doc["risks"]) == len(doc["observations"]) == n
+def test_poam_structure_and_stable_uuids(resume):
+    doc = to_poam(resume)["plan-of-action-and-milestones"]
     assert doc["metadata"]["oscal-version"] == "1.1.2"
-    risk_ids = {r["uuid"] for r in doc["risks"]}
-    obs_ids = {o["uuid"] for o in doc["observations"]}
-    for item in doc["poam-items"]:
-        assert item["related-risks"][0]["risk-uuid"] in risk_ids
-        assert item["related-observations"][0]["observation-uuid"] in obs_ids
-    deadlines = {r["title"]: r.get("deadline") for r in doc["risks"]}
-    assert deadlines["GOVERN 1.7 outcome not met"] == "2027-06-30T23:59:59Z"
+    assert len(doc["poam-items"]) == len(doc["risks"]) == len(doc["observations"]) == 46
+    item = next(i for i in doc["poam-items"] if i["title"].startswith("GOVERN 1.7"))
+    props = {(p["name"], p["value"]) for p in item["props"]}
+    assert ("ai-rmf-subcategory", "GOVERN 1.7") in props and ("mapped-sp800-53-control", "SR-12") in props
+    assert "author's mapping" in item["remarks"]
+    assert to_poam_json(resume) == to_poam_json(resume)  # same profile, same file
 
 
-def test_poam_item_uuids_stable_document_uuid_fresh(example):
-    a = to_poam(example, now="2026-11-19T00:00:00Z")["plan-of-action-and-milestones"]
-    b = to_poam(example, now="2026-11-19T00:00:00Z")["plan-of-action-and-milestones"]
-    assert [i["uuid"] for i in a["poam-items"]] == [i["uuid"] for i in b["poam-items"]]
-    assert a["uuid"] != b["uuid"]
-    uuid.UUID(a["uuid"])
-
-
-def test_poam_requires_gaps(all_implemented, catalog):
+def test_no_gaps_no_poam(make, catalog):
     with pytest.raises(NoGapsError):
-        to_poam(assess(parse_profile(all_implemented), catalog))
+        to_poam(assess(make(all_status="met"), catalog))
 
 
-def test_poam_text_has_no_line_breaks(example):
-    doc = json.loads(to_poam_json(example))["plan-of-action-and-milestones"]
-    for r in doc["risks"]:
-        for key in ("title", "description", "statement"):
-            assert "\n" not in r[key] and r[key] == r[key].strip()
-
-
-@pytest.mark.skipif(not POAM_SCHEMA.is_file(), reason="OSCAL POA&M schema not downloaded")
-def test_poam_valid_against_official_schema(example, tmp_path):
+@pytest.mark.skipif(not Path(POAM_SCHEMA).is_file(), reason="NIST OSCAL POA&M schema not downloaded (CI downloads it)")
+def test_poam_validates_against_nists_schema(resume, chatbot, tmp_path):
     sys.path.insert(0, str(ROOT / "tools"))
-    from validate_oscal import validate
+    import validate_oscal
 
-    out = tmp_path / "poam.json"
-    out.write_text(to_poam_json(example))
-    assert validate(POAM_SCHEMA, out) == []
+    for a in (resume, chatbot):
+        path = tmp_path / f"{a.profile.system_id}.json"
+        path.write_text(to_poam_json(a))
+        assert validate_oscal.main(["--schema", POAM_SCHEMA, str(path)]) == 0

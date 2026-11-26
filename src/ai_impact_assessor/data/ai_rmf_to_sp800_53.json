@@ -1,0 +1,562 @@
+{
+  "source": {
+    "title": "AI RMF 1.0 subcategory to NIST SP 800-53 Rev. 5 mapping",
+    "author": "Juliet Rodriguez",
+    "official": false,
+    "basis": "The author's judgment, recorded with a one-line reason for each subcategory. NIST has not published a crosswalk between the AI RMF and SP 800-53: none appears on NIST's list of AI RMF crosswalks (https://airc.nist.gov/airmf-resources/crosswalks/), checked 2026-11-26.",
+    "sp800_53": "NIST SP 800-53 Rev. 5, release 5.2.0 (OSCAL catalog from usnistgov/oscal-content at commit f0de6d8d8c059d374f15e0ae07508d82e370fc1d)",
+    "relationship": "Each listed control supports the subcategory's outcome. 'Partial only' means the control covers part of it. An empty list means no 800-53 control is a close fit."
+  },
+  "mappings": [
+    {
+      "subcategory": "GOVERN 1.1",
+      "controls": [
+        "PM-28",
+        "PM-9"
+      ],
+      "rationale": "Risk framing (PM-28) records the legal and regulatory constraints the organization must meet; the risk management strategy (PM-9) carries them into how risk is managed."
+    },
+    {
+      "subcategory": "GOVERN 1.2",
+      "controls": [
+        "PM-1",
+        "PL-1"
+      ],
+      "rationale": "The program plan (PM-1) and planning policy (PL-1) are where trustworthiness expectations would be written into organizational policy."
+    },
+    {
+      "subcategory": "GOVERN 1.3",
+      "controls": [
+        "PM-9",
+        "RA-2"
+      ],
+      "rationale": "The risk management strategy (PM-9) and security categorization (RA-2) set how much risk management a system needs from its impact and the organization's risk tolerance."
+    },
+    {
+      "subcategory": "GOVERN 1.4",
+      "controls": [
+        "PM-9",
+        "PM-1"
+      ],
+      "rationale": "The outcome asks for a documented, transparent risk management process; PM-9 and the program plan (PM-1) are the 800-53 homes for that."
+    },
+    {
+      "subcategory": "GOVERN 1.5",
+      "controls": [
+        "PM-31",
+        "CA-7"
+      ],
+      "rationale": "Continuous monitoring strategy and monitoring (PM-31, CA-7) cover planned, periodic review of risk management and its results."
+    },
+    {
+      "subcategory": "GOVERN 1.6",
+      "controls": [
+        "PM-5",
+        "CM-8"
+      ],
+      "rationale": "System inventory (PM-5) and system component inventory (CM-8) are the inventory controls."
+    },
+    {
+      "subcategory": "GOVERN 1.7",
+      "controls": [
+        "SA-3",
+        "SR-12"
+      ],
+      "rationale": "Life-cycle planning (SA-3) covers disposal, and component disposal (SR-12) covers retiring components without adding risk."
+    },
+    {
+      "subcategory": "GOVERN 2.1",
+      "controls": [
+        "PM-29",
+        "PS-9"
+      ],
+      "rationale": "Risk management leadership roles (PM-29) and position descriptions (PS-9) document who is responsible for what."
+    },
+    {
+      "subcategory": "GOVERN 2.2",
+      "controls": [
+        "AT-2",
+        "AT-3"
+      ],
+      "rationale": "Awareness and role-based training (AT-2, AT-3) are 800-53's training controls."
+    },
+    {
+      "subcategory": "GOVERN 2.3",
+      "controls": [
+        "PM-29",
+        "CA-6"
+      ],
+      "rationale": "Senior leadership accountability for risk (PM-29) and the authorizing official's decision (CA-6) put responsibility for system risk at the executive level."
+    },
+    {
+      "subcategory": "GOVERN 3.1",
+      "controls": [],
+      "rationale": "No close 800-53 control. The outcome is about the diversity of the teams making AI risk decisions; 800-53 does not address team composition."
+    },
+    {
+      "subcategory": "GOVERN 3.2",
+      "controls": [
+        "PS-9",
+        "PM-29"
+      ],
+      "rationale": "Roles for human-AI configurations and oversight are documented in position descriptions (PS-9) and risk management roles (PM-29)."
+    },
+    {
+      "subcategory": "GOVERN 4.1",
+      "controls": [
+        "SA-8"
+      ],
+      "rationale": "Partial only. Security and privacy engineering principles (SA-8) build safety-minded design into development; 800-53 has no control for organizational culture itself."
+    },
+    {
+      "subcategory": "GOVERN 4.2",
+      "controls": [
+        "RA-3",
+        "RA-8"
+      ],
+      "rationale": "Risk assessment (RA-3) and privacy impact assessment (RA-8) are how teams document and communicate risks and impacts."
+    },
+    {
+      "subcategory": "GOVERN 4.3",
+      "controls": [
+        "CA-2",
+        "IR-6",
+        "PM-15"
+      ],
+      "rationale": "Control assessment (CA-2) supports testing, incident reporting (IR-6) supports incident identification, and security and privacy groups (PM-15) support information sharing."
+    },
+    {
+      "subcategory": "GOVERN 5.1",
+      "controls": [
+        "PM-26"
+      ],
+      "rationale": "Partial only. Complaint management (PM-26) is a channel for outside feedback; 800-53 has no control for broader external stakeholder engagement."
+    },
+    {
+      "subcategory": "GOVERN 5.2",
+      "controls": [
+        "PM-26"
+      ],
+      "rationale": "Partial only. Complaint management (PM-26) includes acting on what is received; adjudicating feedback into system design goes beyond it."
+    },
+    {
+      "subcategory": "GOVERN 6.1",
+      "controls": [
+        "SR-2",
+        "SR-3",
+        "SA-9"
+      ],
+      "rationale": "Supply chain risk management plan and controls (SR-2, SR-3) and external system services (SA-9) cover third-party software and data risks."
+    },
+    {
+      "subcategory": "GOVERN 6.2",
+      "controls": [
+        "CP-2",
+        "SA-9"
+      ],
+      "rationale": "Contingency planning (CP-2) covers failures, including those of external services (SA-9) the system depends on."
+    },
+    {
+      "subcategory": "MAP 1.1",
+      "controls": [
+        "PL-2",
+        "PM-11"
+      ],
+      "rationale": "The system plan (PL-2) records purpose and context; mission and business process definition (PM-11) records what the system is for."
+    },
+    {
+      "subcategory": "MAP 1.2",
+      "controls": [],
+      "rationale": "No close 800-53 control. The outcome is about interdisciplinary and diverse AI actors taking part in context-setting."
+    },
+    {
+      "subcategory": "MAP 1.3",
+      "controls": [
+        "PM-11"
+      ],
+      "rationale": "Mission and business process definition (PM-11) records the organization's mission and goals the system supports."
+    },
+    {
+      "subcategory": "MAP 1.4",
+      "controls": [
+        "PM-11"
+      ],
+      "rationale": "PM-11 also records the business value and context of the system."
+    },
+    {
+      "subcategory": "MAP 1.5",
+      "controls": [
+        "PM-9",
+        "PM-28"
+      ],
+      "rationale": "Risk tolerance is set in the risk management strategy (PM-9) and risk framing (PM-28)."
+    },
+    {
+      "subcategory": "MAP 1.6",
+      "controls": [
+        "SA-8",
+        "PL-8"
+      ],
+      "rationale": "Requirements and design trade-offs are handled through engineering principles (SA-8) and the security and privacy architecture (PL-8)."
+    },
+    {
+      "subcategory": "MAP 2.1",
+      "controls": [
+        "PL-2"
+      ],
+      "rationale": "The system plan (PL-2) describes the tasks and methods the system implements."
+    },
+    {
+      "subcategory": "MAP 2.2",
+      "controls": [
+        "SA-5",
+        "PL-2"
+      ],
+      "rationale": "System documentation (SA-5) and the plan (PL-2) are where limits and intended human oversight are written down."
+    },
+    {
+      "subcategory": "MAP 2.3",
+      "controls": [
+        "SA-11",
+        "CA-2"
+      ],
+      "rationale": "Developer testing and evaluation (SA-11) and assessment planning (CA-2) cover test, evaluation, verification and validation considerations."
+    },
+    {
+      "subcategory": "MAP 3.1",
+      "controls": [
+        "PM-11"
+      ],
+      "rationale": "Partial only. PM-11 records what the system is meant to achieve; 800-53 does not ask for benefits to be examined."
+    },
+    {
+      "subcategory": "MAP 3.2",
+      "controls": [
+        "RA-3"
+      ],
+      "rationale": "Risk assessment (RA-3) covers the likelihood and impact of errors, which is the cost side of this outcome."
+    },
+    {
+      "subcategory": "MAP 3.3",
+      "controls": [
+        "PL-2"
+      ],
+      "rationale": "The system plan (PL-2) records the system's scope and intended use."
+    },
+    {
+      "subcategory": "MAP 3.4",
+      "controls": [
+        "AT-3"
+      ],
+      "rationale": "Role-based training (AT-3) covers operator and practitioner proficiency."
+    },
+    {
+      "subcategory": "MAP 3.5",
+      "controls": [
+        "PL-2"
+      ],
+      "rationale": "Partial only. The plan (PL-2) can document human oversight processes; 800-53 has no control specific to overseeing model outputs."
+    },
+    {
+      "subcategory": "MAP 4.1",
+      "controls": [
+        "SR-3",
+        "SR-6",
+        "SA-4"
+      ],
+      "rationale": "Supply chain controls (SR-3), supplier assessments (SR-6) and acquisition requirements (SA-4) cover risks of third-party components, data and software."
+    },
+    {
+      "subcategory": "MAP 4.2",
+      "controls": [
+        "RA-3",
+        "SA-9"
+      ],
+      "rationale": "Risk assessment (RA-3) and external system services (SA-9) identify the controls for components, including third-party ones."
+    },
+    {
+      "subcategory": "MAP 5.1",
+      "controls": [
+        "RA-3",
+        "RA-8"
+      ],
+      "rationale": "Risk assessment (RA-3) and privacy impact assessment (RA-8) are where likelihood and magnitude of impacts are characterized."
+    },
+    {
+      "subcategory": "MAP 5.2",
+      "controls": [
+        "PM-26"
+      ],
+      "rationale": "Partial only. Complaint management (PM-26) supports feedback from affected people; regular engagement practices go beyond it."
+    },
+    {
+      "subcategory": "MEASURE 1.1",
+      "controls": [
+        "CA-2",
+        "PM-6"
+      ],
+      "rationale": "Assessment planning (CA-2) and measures of performance (PM-6) cover choosing approaches and metrics."
+    },
+    {
+      "subcategory": "MEASURE 1.2",
+      "controls": [
+        "PM-6",
+        "CA-7"
+      ],
+      "rationale": "Measures of performance (PM-6) and continuous monitoring (CA-7) include reviewing whether metrics still work."
+    },
+    {
+      "subcategory": "MEASURE 1.3",
+      "controls": [
+        "CA-2.1",
+        "CA-7.1"
+      ],
+      "rationale": "Independent assessors (CA-2(1)) and independent monitoring (CA-7(1)) bring in people outside the development team."
+    },
+    {
+      "subcategory": "MEASURE 2.1",
+      "controls": [
+        "SA-11",
+        "CA-2"
+      ],
+      "rationale": "Developer testing (SA-11) and assessment plans (CA-2) document test sets, metrics and tools."
+    },
+    {
+      "subcategory": "MEASURE 2.2",
+      "controls": [],
+      "rationale": "No close 800-53 control. Evaluations involving human subjects follow human-subjects protection requirements, which 800-53 does not cover."
+    },
+    {
+      "subcategory": "MEASURE 2.3",
+      "controls": [
+        "SA-11",
+        "CA-2"
+      ],
+      "rationale": "Testing (SA-11) and assessment (CA-2) demonstrate performance under conditions like deployment."
+    },
+    {
+      "subcategory": "MEASURE 2.4",
+      "controls": [
+        "CA-7",
+        "SI-4"
+      ],
+      "rationale": "Continuous monitoring (CA-7) and system monitoring (SI-4) cover monitoring behavior in production."
+    },
+    {
+      "subcategory": "MEASURE 2.5",
+      "controls": [
+        "SA-11"
+      ],
+      "rationale": "Partial only. Developer testing (SA-11) can show validity and reliability; 800-53 has no model-accuracy control."
+    },
+    {
+      "subcategory": "MEASURE 2.6",
+      "controls": [
+        "SA-8",
+        "SI-17"
+      ],
+      "rationale": "Engineering principles (SA-8) and fail-safe procedures (SI-17) cover safety risks and failing safely."
+    },
+    {
+      "subcategory": "MEASURE 2.7",
+      "controls": [
+        "CA-8",
+        "RA-5",
+        "CA-2"
+      ],
+      "rationale": "Penetration testing (CA-8), vulnerability scanning (RA-5) and control assessment (CA-2) evaluate security and resilience."
+    },
+    {
+      "subcategory": "MEASURE 2.8",
+      "controls": [
+        "AU-2",
+        "AU-6",
+        "PT-5"
+      ],
+      "rationale": "Event logging and audit review (AU-2, AU-6) support accountability; privacy notice (PT-5) supports transparency to individuals."
+    },
+    {
+      "subcategory": "MEASURE 2.9",
+      "controls": [
+        "SA-5"
+      ],
+      "rationale": "Partial only. System documentation (SA-5) can hold model explanations; 800-53 has no explainability control."
+    },
+    {
+      "subcategory": "MEASURE 2.10",
+      "controls": [
+        "RA-8",
+        "PT-2",
+        "PT-3"
+      ],
+      "rationale": "Privacy impact assessment (RA-8) and the authority and purpose controls for PII processing (PT-2, PT-3) examine privacy risk."
+    },
+    {
+      "subcategory": "MEASURE 2.11",
+      "controls": [],
+      "rationale": "No close 800-53 control. 800-53 does not address fairness or bias evaluation."
+    },
+    {
+      "subcategory": "MEASURE 2.12",
+      "controls": [],
+      "rationale": "No close 800-53 control. 800-53 does not address environmental impact or sustainability."
+    },
+    {
+      "subcategory": "MEASURE 2.13",
+      "controls": [
+        "CA-2",
+        "PM-6"
+      ],
+      "rationale": "Assessment (CA-2) and measures of performance (PM-6) include judging whether the evaluation methods themselves work."
+    },
+    {
+      "subcategory": "MEASURE 3.1",
+      "controls": [
+        "RA-3",
+        "CA-7",
+        "PM-16"
+      ],
+      "rationale": "Risk assessment updates (RA-3), continuous monitoring (CA-7) and threat awareness (PM-16) track existing and emerging risks."
+    },
+    {
+      "subcategory": "MEASURE 3.2",
+      "controls": [
+        "RA-3"
+      ],
+      "rationale": "Risk assessment (RA-3) covers risks that are hard to measure, using qualitative methods where metrics don't exist."
+    },
+    {
+      "subcategory": "MEASURE 3.3",
+      "controls": [
+        "PM-26"
+      ],
+      "rationale": "Complaint management (PM-26) gives end users a way to report problems and seek redress."
+    },
+    {
+      "subcategory": "MEASURE 4.1",
+      "controls": [
+        "CA-2",
+        "PM-6"
+      ],
+      "rationale": "Assessment (CA-2) and measures of performance (PM-6) tie measurement to the deployment context."
+    },
+    {
+      "subcategory": "MEASURE 4.2",
+      "controls": [
+        "CA-2"
+      ],
+      "rationale": "Partial only. Assessment (CA-2) validates results; review by domain experts and affected communities goes beyond it."
+    },
+    {
+      "subcategory": "MEASURE 4.3",
+      "controls": [
+        "PM-6",
+        "CA-7"
+      ],
+      "rationale": "Measures of performance (PM-6) and continuous monitoring (CA-7) identify improvements and declines over time."
+    },
+    {
+      "subcategory": "MANAGE 1.1",
+      "controls": [
+        "CA-6"
+      ],
+      "rationale": "Authorization (CA-6) is the decision on whether a system meets its purpose at an acceptable risk and should proceed."
+    },
+    {
+      "subcategory": "MANAGE 1.2",
+      "controls": [
+        "CA-5",
+        "PM-4"
+      ],
+      "rationale": "Plans of action and milestones (CA-5) and the POA&M process (PM-4) prioritize treatment of documented risks."
+    },
+    {
+      "subcategory": "MANAGE 1.3",
+      "controls": [
+        "RA-7",
+        "CA-5"
+      ],
+      "rationale": "Risk response (RA-7) chooses to mitigate, transfer, avoid or accept; CA-5 documents the plan."
+    },
+    {
+      "subcategory": "MANAGE 1.4",
+      "controls": [
+        "RA-7",
+        "CA-6"
+      ],
+      "rationale": "Risk response (RA-7) and the authorizing official's acceptance (CA-6) document residual risk."
+    },
+    {
+      "subcategory": "MANAGE 2.1",
+      "controls": [
+        "PM-3",
+        "SA-2"
+      ],
+      "rationale": "Security and privacy resources (PM-3) and allocation of resources (SA-2) cover what managing the risk will take."
+    },
+    {
+      "subcategory": "MANAGE 2.2",
+      "controls": [
+        "CA-7"
+      ],
+      "rationale": "Partial only. Continuous monitoring (CA-7) supports keeping a deployed system working as intended."
+    },
+    {
+      "subcategory": "MANAGE 2.3",
+      "controls": [
+        "IR-4",
+        "IR-8"
+      ],
+      "rationale": "Incident handling (IR-4) and the incident response plan (IR-8) cover responding to newly found risks."
+    },
+    {
+      "subcategory": "MANAGE 2.4",
+      "controls": [
+        "IR-4",
+        "CP-2"
+      ],
+      "rationale": "Incident handling (IR-4) includes containment and the contingency plan (CP-2) covers taking a capability out of service."
+    },
+    {
+      "subcategory": "MANAGE 3.1",
+      "controls": [
+        "SR-6",
+        "SA-9"
+      ],
+      "rationale": "Supplier assessments (SR-6) and external system services (SA-9) monitor third-party risks and apply controls to them."
+    },
+    {
+      "subcategory": "MANAGE 3.2",
+      "controls": [
+        "SR-4",
+        "CA-7"
+      ],
+      "rationale": "Provenance (SR-4) covers where pre-trained models come from; monitoring (CA-7) covers watching them in use."
+    },
+    {
+      "subcategory": "MANAGE 4.1",
+      "controls": [
+        "CA-7",
+        "IR-8",
+        "CM-3"
+      ],
+      "rationale": "Monitoring (CA-7), the incident response plan (IR-8) and change control (CM-3) cover post-deployment monitoring, response and change."
+    },
+    {
+      "subcategory": "MANAGE 4.2",
+      "controls": [
+        "CM-3"
+      ],
+      "rationale": "Partial only. Configuration change control (CM-3) governs updates; measuring continual improvement goes beyond it."
+    },
+    {
+      "subcategory": "MANAGE 4.3",
+      "controls": [
+        "IR-4",
+        "IR-5",
+        "IR-6"
+      ],
+      "rationale": "Incident handling, monitoring and reporting (IR-4, IR-5, IR-6) cover tracking, responding to and communicating incidents."
+    }
+  ]
+}

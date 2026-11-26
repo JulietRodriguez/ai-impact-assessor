@@ -1,0 +1,254 @@
+[
+  {
+    "weakness_name": "AI RMF MEASURE 1.3: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 1.3 is missing for Benefits Help Chat (SYNTHETIC): Internal experts who did not serve as front-line developers for the system and/or independent assessors are involved in regular assessments and updates. Domain experts, users, AI actors external to the team that developed or deployed the AI system, and affected communities are consulted in support of assessments as necessary per organizational risk tolerance. No independent red team.",
+    "security_control": "CA-2(1)",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Security Operations Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 1.3 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 1.3 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, moderate risk gap). Mapped SP 800-53 controls: CA-2(1), CA-7(1) (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.11: missing",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.11 is missing for Benefits Help Chat (SYNTHETIC): Fairness and bias – as identified in the MAP function – are evaluated and results are documented. Answer quality not compared across languages offered.",
+    "security_control": "AI RMF MEASURE 2.11",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.11 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MEASURE 2.11 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, moderate risk gap). No SP 800-53 control is a close fit for this outcome."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 3.2: missing",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 3.2 is missing for Benefits Help Chat (SYNTHETIC): Pre-trained models which are used for development are monitored as part of AI system regular monitoring and maintenance. Vendor model updates go live without regression testing.",
+    "security_control": "SR-4",
+    "severity": "Medium",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 3.2 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MANAGE 3.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, moderate risk gap). Mapped SP 800-53 controls: SR-4, CA-7 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 1.7: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 1.7 is partial for Benefits Help Chat (SYNTHETIC): Processes and procedures are in place for decommissioning and phasing out AI systems safely and in a manner that does not increase risks or decrease the organization's trustworthiness. Retirement steps exist for the web app, not for the model prompt and retrieval index. Evidence: Web app retirement checklist (SYNTHETIC)",
+    "security_control": "SA-3",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 1.7 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: GOVERN 1.7 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: SA-3, SR-12 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 3.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 3.1 is partial for Benefits Help Chat (SYNTHETIC): Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds). Program staff and engineers involved; no plain-language or accessibility reviewer.",
+    "security_control": "AI RMF GOVERN 3.1",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 3.1 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: GOVERN 3.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). No SP 800-53 control is a close fit for this outcome."
+  },
+  {
+    "weakness_name": "AI RMF GOVERN 6.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome GOVERN 6.2 is partial for Benefits Help Chat (SYNTHETIC): Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk. Static FAQ page shown if the model API is down; no tested failover. Evidence: Runbook RB-CHAT-1 (SYNTHETIC)",
+    "security_control": "CP-2",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome GOVERN 6.2 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: GOVERN 6.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: CP-2, SA-9 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MAP 1.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MAP 1.2 is partial for Benefits Help Chat (SYNTHETIC): Interdisciplinary AI actors, competencies, skills, and capacities for establishing context reflect demographic diversity and broad domain and user experience expertise, and their participation is documented. Opportunities for interdisciplinary collaboration are prioritized. No program-policy expert reviews answers.",
+    "security_control": "AI RMF MAP 1.2",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Program Policy Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 1.2 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MAP 1.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). No SP 800-53 control is a close fit for this outcome."
+  },
+  {
+    "weakness_name": "AI RMF MAP 4.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome MAP 4.1 is partial for Benefits Help Chat (SYNTHETIC): Approaches for mapping AI technology and legal risks of its components – including the use of third-party data or software – are in place, followed, and documented, as are risks of infringement of a third party's intellectual property or other rights. Vendor terms reviewed; vendor training data and filtering not disclosed. Evidence: Vendor review VR-881 (SYNTHETIC)",
+    "security_control": "SR-3",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Procurement Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MAP 4.1 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MAP 4.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: SR-3, SR-6, SA-4 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.5: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.5 is partial for Benefits Help Chat (SYNTHETIC): The AI system to be deployed is demonstrated to be valid and reliable. Limitations of the generalizability beyond the conditions under which the technology was developed are documented. Answer accuracy checked on a fixed question set; no check of retrieval grounding. Evidence: Evaluation results ER-CHAT-3 (SYNTHETIC)",
+    "security_control": "SA-11",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.5 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MEASURE 2.5 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: SA-11 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 2.7: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 2.7 is partial for Benefits Help Chat (SYNTHETIC): AI system security and resilience – as identified in the MAP function – are evaluated and documented. Web app pen-tested; prompt injection not tested. Evidence: Penetration test report PT-2026-11 (SYNTHETIC)",
+    "security_control": "CA-8",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-01-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Security Operations Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 2.7 in place and record the evidence.",
+    "milestones": [
+      "2027-01-31: MEASURE 2.7 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: CA-8, RA-5, CA-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 3.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 3.2 is partial for Benefits Help Chat (SYNTHETIC): Risk tracking approaches are considered for settings where AI risks are difficult to assess using currently available measurement techniques or where metrics are not yet available. Hard-to-measure risks discussed at review; not tracked.",
+    "security_control": "RA-3",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 3.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MEASURE 3.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: RA-3 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MEASURE 4.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MEASURE 4.2 is partial for Benefits Help Chat (SYNTHETIC): Measurement results regarding AI system trustworthiness in deployment context(s) and across the AI lifecycle are informed by input from domain experts and relevant AI actors to validate whether the system is performing consistently as intended. Results are documented. Marked met, but no evidence is cited.",
+    "security_control": "CA-2",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-05-25",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Example Digital Services Office (SYNTHETIC)",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MEASURE 4.2 in place and record the evidence.",
+    "milestones": [
+      "2027-05-25: MEASURE 4.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: CA-2 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 3.1: partial",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 3.1 is partial for Benefits Help Chat (SYNTHETIC): AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented. Vendor model version changes not monitored. Evidence: Vendor review VR-881 (SYNTHETIC)",
+    "security_control": "SR-6",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-02-28",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Procurement Lead",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 3.1 in place and record the evidence.",
+    "milestones": [
+      "2027-02-28: MANAGE 3.1 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: SR-6, SA-9 (author's mapping, not NIST's)."
+  },
+  {
+    "weakness_name": "AI RMF MANAGE 4.2: partial",
+    "weakness_description": "AI RMF 1.0 outcome MANAGE 4.2 is partial for Benefits Help Chat (SYNTHETIC): Measurable activities for continual improvements are integrated into AI system updates and include regular engagement with interested parties, including relevant AI actors. Improvements made from feedback; not measured.",
+    "security_control": "CM-3",
+    "severity": "Low",
+    "source": "Audit",
+    "detection_date": "2026-11-26",
+    "scheduled_completion": "2027-03-31",
+    "office_org": "Example Digital Services Office (SYNTHETIC)",
+    "point_of_contact": "Digital Services Manager",
+    "resources_required": "To be estimated",
+    "remediation_plan": "Put AI RMF 1.0 outcome MANAGE 4.2 in place and record the evidence.",
+    "milestones": [
+      "2027-03-31: MANAGE 4.2 in place with evidence recorded in the profile"
+    ],
+    "status": "Open",
+    "comments": "From an AI impact assessment (CHAT-DEMO, Moderate impact, low risk gap). Mapped SP 800-53 controls: CM-3 (author's mapping, not NIST's)."
+  }
+]

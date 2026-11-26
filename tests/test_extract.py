@@ -104,10 +104,36 @@ def test_main_writes_strict_catalog(extracted, tmp_path, capsys):
     assert len(json.loads(out.read_text())["functions"]) == 4
 
 
-def test_join_lines_dehyphenates_only_known_words():
-    vocab = {"trustworthy"}
+def test_join_lines_uses_the_pdfs_own_words_to_decide():
+    vocab = {"trustworthy", "socio-technical"}
     assert ex.join_lines(["AI systems are trust-", "worthy and well"], vocab) == "AI systems are trustworthy and well"
     assert ex.join_lines(["socio-", "technical risks"], vocab) == "socio-technical risks"
+
+
+def test_join_lines_records_listed_decisions_and_refuses_to_guess():
+    decisions = []
+    assert ex.join_lines(["roles and du-", "ties are clear"], set(), decisions) == "roles and duties are clear"
+    assert decisions == [{"break": "du-ties", "result": "duties"}]
+    assert (
+        ex.join_lines(["field data about context-", "relevant risks"], set())
+        == "field data about context-relevant risks"
+    )
+    with pytest.raises(ex.LineBreakError, match="'unk-nown'"):
+        ex.join_lines(["an unk-", "nown word"], set())
+
+
+def test_table_band_uses_the_tables_horizontal_rules():
+    rules = [{"top": t, "bottom": t, "x0": 90.0, "x1": 201.0} for t in (89.0, 108.0, 171.0)]
+    rules.append({"top": 51.0, "bottom": 51.0, "x0": 300.0, "x1": 522.0})  # header rule outside the category column
+    rules.append({"top": 300.0, "bottom": 340.0, "x0": 90.0, "x1": 201.0})  # vertical rule
+    assert ex.table_band(rules, 203.0) == (89.0, 171.0)
+    assert ex.table_band(rules[:1], 203.0) is None
+
+
+def test_noise_lines_are_dropped():
+    for line in ("Continued on next page", "Page 22", "5.2 Map", "NIST AI 100-1", "Table 3: Categories and more"):
+        assert ex.NOISE.match(line), line
+    assert not ex.NOISE.match("MAP 5.2: Practices and personnel")
 
 
 def test_normalize_ligatures_and_quotes():

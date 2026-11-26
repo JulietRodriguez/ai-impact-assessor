@@ -1,22 +1,23 @@
-"""Score a profile against the AI RMF 1.0 Core and list the gaps.
+"""Score every AI RMF 1.0 subcategory and list the gaps.
 
-Scoring per subcategory:
-    implemented with evidence   1.0
-    implemented, no evidence    0.5  (treated as partial: a claim without evidence)
-    partial                     0.5
-    planned / not_implemented   0.0
-    not assessed (missing)      0.0
-    not_applicable              excluded, but must give a reason in notes
+Per subcategory, from the profile's assessment:
 
-Gap risk level combines the gap with the system's impact tier:
+    met, with evidence        1.0   met
+    met, no evidence          0.5   partial  (a claim without evidence isn't met; warning)
+    partial                   0.5   partial
+    missing                   0.0   missing
+    not listed in the profile 0.0   missing  (reported as "not assessed")
+    not_applicable            excluded from the score; needs a reason in notes (warning if not)
 
-                 missing    partial
-    High tier    high       moderate
-    Moderate     moderate   low
-    Low          low        low
+GOVERN outcomes are organization-wide, so a GOVERN subcategory can't be not_applicable: it is
+scored as missing (not assessed) with a warning.
 
-GOVERN outcomes are organization-wide; a GOVERN subcategory can't be marked
-not_applicable, so it is counted as not assessed with a warning.
+Each gap's risk combines the gap with the system's impact level:
+
+                  missing    partial
+    High          high       moderate
+    Moderate      moderate   low
+    Low           low        low
 """
 
 from __future__ import annotations
@@ -24,8 +25,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .catalog import FUNCTIONS, Catalog, Subcategory
+from .genai import FlaggedRisk, flag_risks
 from .impact import ImpactResult, assess_impact
-from .profile import Practice, Profile
+from .mapping import Mapping, for_subcategory
+from .profile import Profile, SubcategoryResult
 
 _RISK = {
     "High": {"missing": "high", "partial": "moderate"},
@@ -36,13 +39,25 @@ RISK_ORDER = {"high": 0, "moderate": 1, "low": 2}
 
 
 @dataclass
-class Gap:
+class Score:
     subcategory: Subcategory
-    status: str  # effective status: partial, planned, not_implemented, not_assessed
-    kind: str  # "missing" or "partial"
+    status: str  # met, partial, missing, not_applicable
+    points: float | None  # None when not applicable
+    basis: str  # why this score: the evidence, or what is missing
+    recorded: SubcategoryResult | None
+    not_assessed: bool = False
+
+
+@dataclass
+class Gap:
+    score: Score
+    kind: str  # missing or partial
     risk: str  # high, moderate, low
-    reason: str
-    practice: Practice | None = None
+    mapping: Mapping
+
+    @property
+    def subcategory(self) -> Subcategory:
+        return self.score.subcategory
 
 
 @dataclass
@@ -50,7 +65,10 @@ class FunctionScore:
     function: str
     applicable: int
     points: float
-    implemented: int
+    met: int
+    partial: int
+    missing: int
+    not_applicable: int
 
     @property
     def percent(self) -> float:
@@ -62,15 +80,16 @@ class Assessment:
     profile: Profile
     catalog: Catalog
     impact: ImpactResult
-    scores: list[FunctionScore] = field(default_factory=list)
+    genai_risks: list[FlaggedRisk] = field(default_factory=list)
+    scores: list[Score] = field(default_factory=list)
+    functions: list[FunctionScore] = field(default_factory=list)
     gaps: list[Gap] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
-    not_applicable: list[Practice] = field(default_factory=list)
 
     @property
     def overall(self) -> float:
-        applicable = sum(s.applicable for s in self.scores)
-        points = sum(s.points for s in self.scores)
+        applicable = sum(f.applicable for f in self.functions)
+        points = sum(f.points for f in self.functions)
         return round(100 * points / applicable, 1) if applicable else 100.0
 
     def gap_counts(self) -> dict[str, int]:
@@ -79,67 +98,74 @@ class Assessment:
             counts[g.risk] += 1
         return counts
 
+    @property
+    def missing(self) -> list[Gap]:
+        return [g for g in self.gaps if g.kind == "missing"]
 
-def _evaluate(sub: Subcategory, practice: Practice | None, warnings: list[str]) -> tuple[float, str, str]:
-    """Return (points, effective_status, reason) for one subcategory."""
-    if practice is None:
-        return 0.0, "not_assessed", "Not assessed: no status recorded for this outcome."
-    status = practice.status
-    if status == "not_applicable" and sub.function == "GOVERN":
-        warnings.append(f"{sub.id}: GOVERN outcomes apply organization-wide and can't be not_applicable.")
-        return 0.0, "not_assessed", "Marked not_applicable, but GOVERN outcomes apply to every AI system."
-    if status == "implemented":
-        if practice.evidence:
-            return 1.0, "implemented", ""
-        warnings.append(f"{sub.id}: marked implemented with no evidence cited; scored as partial.")
-        return 0.5, "partial", "Marked implemented, but no evidence is cited."
-    if status == "partial":
-        return 0.5, "partial", practice.notes or "Partially implemented."
-    if status == "planned":
-        return 0.0, "planned", practice.notes or "Planned, not yet implemented."
-    return 0.0, "not_implemented", practice.notes or "Not implemented."
+    @property
+    def gate_failures(self) -> list[Gap]:
+        """Missing outcomes on a High impact system: what the CI gate fails on."""
+        return self.missing if self.impact.level == "High" else []
+
+    def gap_ids(self) -> set[str]:
+        return {g.subcategory.id for g in self.gaps}
+
+
+def _score(sub: Subcategory, r: SubcategoryResult | None, warnings: list[str]) -> Score:
+    if r is None:
+        return Score(sub, "missing", 0.0, "Not assessed: the profile has no status for this outcome.", None, True)
+    evidence = "; ".join(r.evidence)
+    if r.status == "not_applicable":
+        if sub.function == "GOVERN":
+            warnings.append(
+                f"{sub.id}: GOVERN outcomes apply organization-wide and can't be not_applicable; scored as missing."
+            )
+            return Score(
+                sub, "missing", 0.0, "Marked not_applicable, but GOVERN outcomes apply to every AI system.", r, True
+            )
+        if not r.notes:
+            warnings.append(f"{sub.id}: not_applicable with no reason in notes.")
+        return Score(sub, "not_applicable", None, r.notes or "Not applicable (no reason given).", r)
+    if r.status == "met":
+        if evidence:
+            return Score(sub, "met", 1.0, f"Evidence: {evidence}", r)
+        warnings.append(f"{sub.id}: marked met with no evidence; scored as partial.")
+        return Score(sub, "partial", 0.5, "Marked met, but no evidence is cited.", r)
+    if r.status == "partial":
+        basis = r.notes or "Partially in place."
+        return Score(sub, "partial", 0.5, f"{basis} Evidence: {evidence}" if evidence else basis, r)
+    return Score(sub, "missing", 0.0, r.notes or "Not in place.", r)
 
 
 def assess(profile: Profile, catalog: Catalog) -> Assessment:
-    impact = assess_impact(profile.factors)
-    result = Assessment(profile=profile, catalog=catalog, impact=impact)
-
+    impact = assess_impact(profile)
+    result = Assessment(profile=profile, catalog=catalog, impact=impact, genai_risks=flag_risks(profile))
     for fid in FUNCTIONS:
         subs = catalog.by_function(fid)
         if not subs:
             continue
-        applicable, points, implemented = 0, 0.0, 0
+        counts = {"met": 0, "partial": 0, "missing": 0, "not_applicable": 0}
+        points = 0.0
         for sub in subs:
-            practice = profile.practices.get(sub.id)
-            if practice and practice.status == "not_applicable" and fid != "GOVERN":
-                if not practice.notes:
-                    result.warnings.append(f"{sub.id}: not_applicable with no justification in notes.")
-                result.not_applicable.append(practice)
-                continue
-            applicable += 1
-            pts, status, reason = _evaluate(sub, practice, result.warnings)
-            points += pts
-            if pts == 1.0:
-                implemented += 1
-                continue
-            kind = "partial" if status == "partial" else "missing"
-            result.gaps.append(
-                Gap(
-                    subcategory=sub,
-                    status=status,
-                    kind=kind,
-                    risk=_RISK[impact.tier][kind],
-                    reason=reason,
-                    practice=practice,
-                )
+            s = _score(sub, profile.subcategories.get(sub.id), result.warnings)
+            result.scores.append(s)
+            counts[s.status] += 1
+            if s.points is not None:
+                points += s.points
+            if s.status in ("missing", "partial"):
+                result.gaps.append(Gap(s, s.status, _RISK[impact.level][s.status], for_subcategory(sub.id)))
+        applicable = len(subs) - counts["not_applicable"]
+        result.functions.append(
+            FunctionScore(
+                fid, applicable, points, counts["met"], counts["partial"], counts["missing"], counts["not_applicable"]
             )
-        result.scores.append(FunctionScore(fid, applicable, points, implemented))
-
-    result.gaps.sort(key=lambda g: (RISK_ORDER[g.risk], FUNCTIONS.index(g.subcategory.function), _id_key(g)))
+        )
+    result.gaps.sort(
+        key=lambda g: (RISK_ORDER[g.risk], FUNCTIONS.index(g.subcategory.function), _id_key(g.subcategory.id))
+    )
     return result
 
 
-def _id_key(gap: Gap) -> tuple[int, int]:
-    num = gap.subcategory.id.split(" ")[1]
-    cat, sub = num.split(".")
+def _id_key(sid: str) -> tuple[int, int]:
+    cat, sub = sid.split(" ")[1].split(".")
     return int(cat), int(sub)

@@ -1,0 +1,18 @@
+ai-impact-assessor
+Copyright 2026 Juliet Rodriguez
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This software includes data extracted from works of the U.S. Government, which are not
+subject to copyright protection in the United States:
+
+  - NIST AI 100-1, Artificial Intelligence Risk Management Framework (AI RMF 1.0), January 2023
+    (src/ai_impact_assessor/data/ai_rmf_core.json)
+  - NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial
+    Intelligence Profile, July 2024 (src/ai_impact_assessor/data/genai_profile.json)
+  - NIST SP 800-53 Rev. 5 control titles, from NIST's OSCAL catalog, release 5.2.0
+    (src/ai_impact_assessor/data/sp800_53_titles.json)
+
+The AI RMF to SP 800-53 mapping (src/ai_impact_assessor/data/ai_rmf_to_sp800_53.json) is the
+author's own work, not a NIST crosswalk. All sample systems, organizations and people are
+synthetic.

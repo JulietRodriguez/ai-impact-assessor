@@ -1,0 +1,409 @@
+# SYNTHETIC sample profile for ai-impact-assessor. The system, organization, people and documents
+# are invented. Validate with: ai-impact-assessor validate samples/resume-screener/profile.yaml
+schema_version: 2
+system:
+  id: ARM-DEMO
+  name: Applicant Ranking Model (SYNTHETIC)
+  owner: Example Hiring Office (SYNTHETIC)
+  purpose: Scores and ranks job applications against a role's requirements, and rejects applications below a cutoff
+    score before a recruiter sees them.
+  lifecycle_stage: operation
+  ai_type: predictive
+  model_type: Gradient-boosted decision trees over resume text embeddings (binary classifier with a ranking score)
+  external_facing: false
+data_sources:
+- name: Submitted resumes
+  description: Resumes uploaded by applicants (synthetic test set only)
+  sensitivity: pii
+- name: Application form answers
+  description: Work authorization, education and experience answers
+  sensitivity: pii
+- name: Historical hiring outcomes
+  description: Past interview and hire decisions used as training labels, de-identified
+  sensitivity: internal
+affected_people:
+- group: Job applicants
+  description: Everyone who applies to roles screened by the model
+  scale: public
+- group: Recruiters
+  description: Staff who review ranked applications
+  scale: organization
+decisions:
+- description: Reject applications scoring below the cutoff
+  ai_role: principal_basis
+  effect: material
+  affects_safety: false
+- description: Order the shortlist recruiters review
+  ai_role: contributing
+  effect: significant
+  affects_safety: false
+human_oversight:
+- point: Recruiter reviews applications above the cutoff before interviews
+  type: in_the_loop
+  can_override: true
+- point: Monthly review of rejection counts by the hiring office
+  type: after_the_fact
+  can_override: false
+third_party_models:
+- name: example-text-embeddings
+  provider: Example Open Models (SYNTHETIC)
+  kind: open_source
+  version: '2.1'
+assessment:
+  assessed_on: '2026-11-26'
+  assessor: AI Governance Lead (SYNTHETIC)
+  subcategories:
+    GOVERN 1.1:
+      status: met
+      evidence:
+      - 'AI Use Policy v1.2, section 2: legal and regulatory requirements register (SYNTHETIC)'
+    GOVERN 1.2:
+      status: met
+      evidence:
+      - 'AI Use Policy v1.2, section 4: trustworthy AI principles (SYNTHETIC)'
+    GOVERN 1.3:
+      status: partial
+      notes: Risk tiers defined for software in general, not yet for AI uses.
+      owner: AI Governance Lead
+      due: '2027-02-28'
+    GOVERN 1.4:
+      status: met
+      evidence:
+      - AI Risk Management Procedure RMP-01 (SYNTHETIC)
+    GOVERN 1.5:
+      status: partial
+      notes: Annual review scheduled; frequency not tied to risk tier.
+      owner: AI Governance Lead
+      due: '2027-03-31'
+      evidence:
+      - AI governance board charter (SYNTHETIC)
+    GOVERN 1.6:
+      status: met
+      evidence:
+      - AI system inventory entry ARM-DEMO (SYNTHETIC)
+    GOVERN 1.7:
+      status: missing
+      notes: No decommissioning procedure for AI models.
+      owner: ML Platform Manager
+      due: '2027-04-30'
+    GOVERN 2.1:
+      status: met
+      evidence:
+      - RACI for ARM-DEMO, approved 2026-09-15 (SYNTHETIC)
+    GOVERN 2.2:
+      status: partial
+      notes: Recruiters trained on the tool; no AI risk training for the data science team yet.
+      owner: HR Learning Lead
+      due: '2027-01-31'
+      evidence:
+      - Recruiter training completion report (SYNTHETIC)
+    GOVERN 2.3:
+      status: met
+      evidence:
+      - AI governance board minutes, 2026-10-02 (SYNTHETIC)
+    GOVERN 3.1:
+      status: partial
+      notes: Hiring managers and data scientists consulted; no applicant or accessibility perspective.
+      owner: AI Governance Lead
+      due: '2027-03-31'
+    GOVERN 3.2:
+      status: met
+      evidence:
+      - 'Recruiter role description, section 5: review of model rankings (SYNTHETIC)'
+    GOVERN 4.1:
+      status: met
+      evidence:
+      - Model development standard MDS-02 (SYNTHETIC)
+    GOVERN 4.2:
+      status: partial
+      notes: Risks documented at design; not updated since deployment.
+      owner: Data Science Lead
+      due: '2027-01-31'
+      evidence:
+      - ARM-DEMO design risk register (SYNTHETIC)
+    GOVERN 4.3:
+      status: missing
+      notes: No AI incident reporting channel.
+      owner: Security Operations Manager
+      due: '2027-02-28'
+    GOVERN 5.1:
+      status: missing
+      notes: No channel for applicants to give feedback on automated screening.
+      owner: Talent Acquisition Director
+      due: '2027-03-31'
+    GOVERN 5.2:
+      status: missing
+      notes: Depends on GOVERN 5.1.
+      owner: Talent Acquisition Director
+      due: '2027-05-31'
+    GOVERN 6.1:
+      status: met
+      evidence:
+      - Third-party software policy TPS-03, applied to the embedding model (SYNTHETIC)
+    GOVERN 6.2:
+      status: missing
+      notes: No fallback if the embedding model becomes unavailable.
+      owner: ML Platform Manager
+      due: '2027-03-31'
+    MAP 1.1:
+      status: met
+      evidence:
+      - ARM-DEMO system description v3 (SYNTHETIC)
+    MAP 1.2:
+      status: partial
+      notes: No legal or HR policy reviewer on the model team.
+      owner: Data Science Lead
+      due: '2027-02-28'
+    MAP 1.3:
+      status: met
+      evidence:
+      - Talent acquisition strategy FY27, goal 2 (SYNTHETIC)
+    MAP 1.4:
+      status: met
+      evidence:
+      - ARM-DEMO business case (SYNTHETIC)
+    MAP 1.5:
+      status: partial
+      notes: Risk tolerance stated for false negatives only.
+      owner: AI Governance Lead
+      due: '2027-02-28'
+      evidence:
+      - ARM-DEMO business case, section 6 (SYNTHETIC)
+    MAP 1.6:
+      status: met
+      evidence:
+      - Requirements traceability matrix RTM-ARM (SYNTHETIC)
+    MAP 2.1:
+      status: met
+      evidence:
+      - Model card v3, section 1 (SYNTHETIC)
+    MAP 2.2:
+      status: partial
+      notes: Known limits documented; how recruiters should use rankings is not.
+      owner: Data Science Lead
+      due: '2027-01-31'
+      evidence:
+      - Model card v3, section 4 (SYNTHETIC)
+    MAP 2.3:
+      status: missing
+      notes: No test and evaluation plan.
+      owner: Data Science Lead
+      due: '2027-01-31'
+    MAP 3.1:
+      status: met
+      evidence:
+      - ARM-DEMO business case, section 3 (SYNTHETIC)
+    MAP 3.2:
+      status: missing
+      notes: Cost of wrongly rejecting qualified applicants not examined.
+      owner: Data Science Lead
+      due: '2027-01-31'
+    MAP 3.3:
+      status: met
+      evidence:
+      - 'Model card v3, section 2: intended use (SYNTHETIC)'
+    MAP 3.4:
+      status: met
+      evidence:
+      - Recruiter training completion report (SYNTHETIC)
+    MAP 3.5:
+      status: missing
+      notes: Applicants below the cutoff are rejected without human review.
+      owner: Talent Acquisition Director
+      due: '2026-12-31'
+    MAP 4.1:
+      status: partial
+      notes: Embedding model license reviewed; training data provenance unknown.
+      owner: Procurement Lead
+      due: '2027-02-28'
+      evidence:
+      - Third-party review TPR-114 (SYNTHETIC)
+    MAP 4.2:
+      status: met
+      evidence:
+      - Control matrix for ARM-DEMO components (SYNTHETIC)
+    MAP 5.1:
+      status: missing
+      notes: Impacts on applicants not characterized.
+      owner: Data Science Lead
+      due: '2027-01-31'
+    MAP 5.2:
+      status: missing
+      notes: No engagement with applicant representatives.
+      owner: Talent Acquisition Director
+      due: '2027-04-30'
+    MEASURE 1.1:
+      status: partial
+      notes: Accuracy metrics chosen; no metrics for other trustworthiness characteristics.
+      owner: Data Science Lead
+      due: '2027-01-31'
+      evidence:
+      - Model card v3, section 5 (SYNTHETIC)
+    MEASURE 1.2:
+      status: missing
+      notes: Metrics not reviewed since launch.
+      owner: Data Science Lead
+      due: '2027-03-31'
+    MEASURE 1.3:
+      status: missing
+      notes: No independent review of the model.
+      owner: AI Governance Lead
+      due: '2027-03-31'
+    MEASURE 2.1:
+      status: met
+      evidence:
+      - Validation report VR-ARM-3 (SYNTHETIC)
+    MEASURE 2.2:
+      status: not_applicable
+      notes: No evaluations involve human subjects; the model is tested on historical, de-identified applications.
+    MEASURE 2.3:
+      status: met
+      evidence:
+      - Validation report VR-ARM-3, section 4 (SYNTHETIC)
+    MEASURE 2.4:
+      status: missing
+      notes: Production performance not monitored.
+      owner: ML Platform Manager
+      due: '2027-01-31'
+    MEASURE 2.5:
+      status: met
+      evidence: []
+    MEASURE 2.6:
+      status: partial
+      notes: Failure modes listed; no fail-safe if scores are missing.
+      owner: ML Platform Manager
+      due: '2027-02-28'
+      evidence:
+      - Model card v3, section 7 (SYNTHETIC)
+    MEASURE 2.7:
+      status: met
+      evidence:
+      - Penetration test report PT-2026-07 (SYNTHETIC)
+    MEASURE 2.8:
+      status: partial
+      notes: Decisions logged; applicants are not told an AI model is used.
+      owner: Talent Acquisition Director
+      due: '2027-01-31'
+      evidence:
+      - Audit log configuration ALC-ARM (SYNTHETIC)
+    MEASURE 2.9:
+      status: missing
+      notes: Rankings are not explained to recruiters or applicants.
+      owner: Data Science Lead
+      due: '2027-03-31'
+    MEASURE 2.10:
+      status: met
+      evidence:
+      - Privacy impact assessment PIA-ARM-01 (SYNTHETIC)
+    MEASURE 2.11:
+      status: missing
+      notes: Selection rates have not been compared across applicant groups.
+      owner: Data Science Lead
+      due: '2026-12-31'
+    MEASURE 2.12:
+      status: not_applicable
+      notes: Small model scored on an existing shared cluster; no material energy use of its own.
+    MEASURE 2.13:
+      status: missing
+      notes: Depends on MEASURE 1.1 and 2.11.
+      owner: Data Science Lead
+      due: '2027-03-31'
+    MEASURE 3.1:
+      status: partial
+      notes: New risks raised at the governance board; no tracking method.
+      owner: AI Governance Lead
+      due: '2027-02-28'
+    MEASURE 3.2:
+      status: missing
+      notes: No approach for risks without metrics.
+      owner: AI Governance Lead
+      due: '2027-03-31'
+    MEASURE 3.3:
+      status: missing
+      notes: Applicants can't report problems or appeal an automated rejection.
+      owner: Talent Acquisition Director
+      due: '2026-12-31'
+    MEASURE 4.1:
+      status: missing
+      notes: Measurement not tied to how recruiters use rankings.
+      owner: Data Science Lead
+      due: '2027-03-31'
+    MEASURE 4.2:
+      status: missing
+      notes: Results not validated with recruiters or applicants.
+      owner: Data Science Lead
+      due: '2027-03-31'
+    MEASURE 4.3:
+      status: missing
+      notes: Performance changes not tracked.
+      owner: ML Platform Manager
+      due: '2027-03-31'
+    MANAGE 1.1:
+      status: met
+      evidence:
+      - AI governance board decision to deploy, 2026-10-02 (SYNTHETIC)
+    MANAGE 1.2:
+      status: partial
+      notes: Risks listed but not prioritized.
+      owner: AI Governance Lead
+      due: '2027-01-31'
+      evidence:
+      - ARM-DEMO design risk register (SYNTHETIC)
+    MANAGE 1.3:
+      status: missing
+      notes: No documented response for high risks.
+      owner: AI Governance Lead
+      due: '2027-01-31'
+    MANAGE 1.4:
+      status: missing
+      notes: Residual risk not documented.
+      owner: AI Governance Lead
+      due: '2027-01-31'
+    MANAGE 2.1:
+      status: met
+      evidence:
+      - 'ARM-DEMO business case, section 5: resourcing and manual alternative (SYNTHETIC)'
+    MANAGE 2.2:
+      status: partial
+      notes: Quarterly retraining planned; not yet run.
+      owner: ML Platform Manager
+      due: '2027-03-31'
+    MANAGE 2.3:
+      status: missing
+      notes: No procedure for newly found risks.
+      owner: AI Governance Lead
+      due: '2027-02-28'
+    MANAGE 2.4:
+      status: partial
+      notes: The model can be switched off; no criteria for when.
+      owner: ML Platform Manager
+      due: '2027-01-31'
+      evidence:
+      - Runbook RB-ARM-2 (SYNTHETIC)
+    MANAGE 3.1:
+      status: partial
+      notes: Embedding model reviewed once at purchase.
+      owner: Procurement Lead
+      due: '2027-03-31'
+      evidence:
+      - Third-party review TPR-114 (SYNTHETIC)
+    MANAGE 3.2:
+      status: missing
+      notes: Pre-trained embedding model not monitored.
+      owner: ML Platform Manager
+      due: '2027-03-31'
+    MANAGE 4.1:
+      status: missing
+      notes: No post-deployment monitoring plan.
+      owner: ML Platform Manager
+      due: '2027-01-31'
+    MANAGE 4.2:
+      status: missing
+      notes: No measured improvement process.
+      owner: Data Science Lead
+      due: '2027-04-30'
+    MANAGE 4.3:
+      status: missing
+      notes: No incident tracking for the model.
+      owner: Security Operations Manager
+      due: '2027-02-28'

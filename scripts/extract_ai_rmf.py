@@ -13,9 +13,12 @@ the right. For every page that holds table rows, the script:
 
   1. finds the x position of category IDs ("GOVERN 1:") and subcategory IDs
      ("GOVERN 1.1:") and splits the page between them;
-  2. groups words into lines and drops lines that run across the split with no gap
+  2. keeps only words between the table's top and bottom horizontal rules (a page can
+     end one table and start a body-text section);
+  3. groups words into lines and drops lines that run across the split with no gap
      (body text, not table cells), plus running headers, footers and column headings;
-  3. joins each column's text across pages and splits it on the IDs.
+  4. joins each column's text across pages, resolves line-break hyphens (see
+     join_lines) and splits the text on the IDs.
 
 It then checks the published structure (6/5/4/4 categories; 19/18/22/13
 subcategories; 72 total) and refuses to write a catalog that doesn't match.
@@ -43,10 +46,25 @@ CAT_ID = re.compile(rf"{FUNC} (\d+):")
 SUB_ID = re.compile(rf"{FUNC} (\d+)\.(\d+):")
 NOISE = re.compile(
     r"^(NIST AI 100-1|AI RMF 1\.0|Categories|Subcategories|Table \d+:.*|\d{1,3}|"
+    r"Continued on next page|Page \d+|\d+\.\d+ (Govern|Map|Measure|Manage)|"
     r"This publication is available free of charge.*|https?://\S+)$"
 )
+# Line-break hyphens the PDF itself can't settle (the word appears nowhere else in
+# NIST AI 100-1, hyphenated or not). Each decision is written into the catalog's
+# source.line_break_decisions so a reviewer can check it against the PDF.
+LINE_BREAK_DECISIONS = {
+    "du-ties": "duties",
+    "in-fringement": "infringement",
+    "par-ticipation": "participation",
+    "de-clines": "declines",
+    "transfer-ring": "transferring",
+    "context-relevant": "context-relevant",  # a compound adjective: the hyphen is part of the word
+}
 LINE_TOLERANCE = 3.0  # points; words within this vertical distance share a line
 MIN_COLUMN_GAP = 8.0  # points; table cells leave at least this much space at the split
+# NIST AI 100-1 is tightly kerned: at pdfplumber's default (3 pt) neighbouring words merge
+# ("enablestheotherfunctions"). 1.2 pt keeps real spaces and splits nothing inside a word.
+X_TOLERANCE = 1.2
 
 
 def normalize(text: str) -> str:
@@ -76,6 +94,13 @@ def _id_positions(words: list[dict]) -> tuple[list[float], list[float]]:
     return cat_x, sub_x
 
 
+def table_band(rules: list[dict], split: float) -> tuple[float, float] | None:
+    """Top and bottom of the table on a page: its horizontal rules that cross the category column.
+    Body text above or below the table (a page can end one table and start a section) is outside."""
+    ys = [r["top"] for r in rules if abs(r["top"] - r["bottom"]) < 1 and r["x0"] < split - 10 < r["x1"]]
+    return (min(ys), max(ys)) if len(ys) >= 2 else None
+
+
 def split_page(words: list[dict], split: float) -> tuple[list[str], list[str]]:
     """Return (left lines, right lines) of table text on one page."""
     left, right = [], []
@@ -94,15 +119,35 @@ def split_page(words: list[dict], split: float) -> tuple[list[str], list[str]]:
     return left, right
 
 
-def join_lines(lines: list[str], vocabulary: set[str]) -> str:
-    """Join wrapped lines; drop a line-end hyphen only when the joined word is used elsewhere."""
+class LineBreakError(SystemExit):
+    pass
+
+
+def join_lines(lines: list[str], vocabulary: set[str], decisions: list[dict] | None = None) -> str:
+    """Join wrapped lines. At a line-end hyphen: keep it if the PDF uses the hyphenated word
+    elsewhere, drop it if it uses the joined word elsewhere, otherwise apply LINE_BREAK_DECISIONS.
+    A break that none of these settles stops the extraction instead of being guessed."""
     out = ""
     for line in lines:
         if out.endswith("-") and line[:1].islower():
             head = re.search(r"(\w+)-$", out)
             tail = re.match(r"(\w+)", line)
-            if head and tail and (head.group(1) + tail.group(1)).lower() in vocabulary:
-                out = out[:-1] + line
+            if head and tail:
+                hyphenated = f"{head.group(1)}-{tail.group(1)}"
+                joined = head.group(1) + tail.group(1)
+                if hyphenated.lower() in vocabulary:
+                    out += line
+                elif joined.lower() in vocabulary:
+                    out = out[:-1] + line
+                elif hyphenated in LINE_BREAK_DECISIONS:
+                    word = LINE_BREAK_DECISIONS[hyphenated]
+                    if decisions is not None:
+                        decisions.append({"break": hyphenated, "result": word})
+                    out = out[: -len(head.group(1)) - 1] + word + line[len(tail.group(1)) :]
+                else:
+                    raise LineBreakError(
+                        f"can't tell whether {hyphenated!r} is a line-break hyphen; add it to LINE_BREAK_DECISIONS"
+                    )
                 continue
             out += line
         else:
@@ -144,18 +189,22 @@ def extract(pdf_path: Path) -> dict:
     left_lines, right_lines, vocab = [], [], set()
     with pdfplumber.open(pdf_path) as pdf:
         for page in pdf.pages:
-            words = page.extract_words(keep_blank_chars=False, use_text_flow=False)
-            vocab.update(w["text"].lower().strip(".,;:()") for w in words)
+            words = page.extract_words(x_tolerance=X_TOLERANCE, keep_blank_chars=False, use_text_flow=False)
+            vocab.update(t for t in (w["text"].lower().strip(".,;:()\"'") for w in words) if not t.endswith("-"))
             _, sub_x = _id_positions(words)
             if not sub_x:
                 continue
             # the right column starts where subcategory IDs start; everything left of it is the category cell
             split = statistics.median(sub_x) - 2
+            band = table_band(page.lines, split)
+            if band:
+                words = [w for w in words if band[0] <= w["top"] <= band[1]]
             left, right = split_page(words, split)
             left_lines += left
             right_lines += right
 
-    data = parse_columns(join_lines(left_lines, vocab), join_lines(right_lines, vocab))
+    decisions: list[dict] = []
+    data = parse_columns(join_lines(left_lines, vocab, decisions), join_lines(right_lines, vocab, decisions))
     data["source"] = {
         "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
         "identifier": "NIST AI 100-1",
@@ -164,6 +213,7 @@ def extract(pdf_path: Path) -> dict:
         "url": "https://doi.org/10.6028/NIST.AI.100-1",
         "text_type": "verbatim",
         "sha256": hashlib.sha256(pdf_path.read_bytes()).hexdigest(),
+        "line_break_decisions": decisions,
     }
     return {"source": data["source"], "functions": data["functions"]}
 
