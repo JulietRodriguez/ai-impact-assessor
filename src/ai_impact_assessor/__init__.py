@@ -5,4 +5,4 @@ from importlib.metadata import PackageNotFoundError, version
 try:
     __version__ = version("ai-impact-assessor")
 except PackageNotFoundError:  # running from a source checkout without install
-    __version__ = "0.1.0"
+    __version__ = "0+unknown"
